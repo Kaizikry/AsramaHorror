@@ -83,5 +83,15 @@ The completed floor checkpoint supersedes the manual-insertion instructions abov
 - Saved successfully to Roblox as version **11**; no publication performed.
 - Next learner checkpoint: walk the loop in both directions around the new cover, approach each numbered locker and check room/dorm/gate access. Report tight passages, snags or unclear labels. Multiplayer passing, mobile comfort and actual cover concealment remain unverified. After this check, begin a small first-person/player-control lesson; stamina and crouching remain included in the agreed scope.
 
+### First-person camera enabled
+
+- Learner confirmed smooth walking around corridor cover in both directions and clear access to all four locker placeholders.
+- Set `StarterPlayer.CameraMode = LockFirstPerson` and PC/touch camera movement to `Classic`, using the built-in Roblox camera. These defaults copy to new players; no custom camera controller, render loop, forced effects or sensitivity override was added. Zoom distance defaults and field of view were not changed.
+- Inspected all existing LuaSourceContainer instances for camera-related overrides. Found older prototype scripts (`HUDClient`, `Main`, shared KeyColors and drawer/key/chain/validation services) already in the place. The inspected HUD/Main and camera keyword scan showed no camera overrides. They were not created by these greybox lessons and were left unchanged; review their role before implementing the new shared objective loop.
+- Saved successfully to Roblox as version **12**. Build command source: `studio/setup_first_person_camera.luau`; it changes only three StarterPlayer settings and can be reapplied.
+- Live client playtest passed: player received LockFirstPerson and Classic PC/touch camera settings; the camera followed the character Humanoid; distance to head was approximately 0.46 studs and camera focus distance 0.5 studs; local head transparency was 1; field of view was 70; spawn remained inside Dorm 8 at approximately (0,3.97,-34). Returned Studio to Edit mode afterward.
+- Next learner checkpoint: press F5, look around with the mouse, walk a short route including a doorway and cover, and confirm the eye-level view feels comfortable and zooming does not return to third person. Esc opens the menu/releases the pointer; Shift+F5 stops the test. Real touch comfort, sensitivity preferences, respawn behavior and later spectator transitions still need validation.
+- Continue with small player-control checkpoints after camera comfort is checked. Walking, stamina sprint, crouching and unlimited flashlight remain agreed scope; custom movement, stamina, crouching and flashlight have not been implemented by these lessons.
+
 This file records lesson progress. Roblox holds the saved place; build commands alone are not a complete backup of Studio geometry.
 
