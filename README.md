@@ -2,9 +2,11 @@
 
 A Malaysian boarding-school stealth horror game being designed for solo through four players. Explore after lights out, avoid Warden Wan, and find a gate key and four-digit code to escape.
 
-**Status:** pre-production; a solo beginner is starting guided greybox lessons. No playable build, Luau implementation or final art has been added to this repository.
+**Status:** guided greybox development. The saved Studio test place contains the corridor loop, two-entrance objective rooms, Dorm 8 and a gate approach. Gameplay systems and final art are pending. The repository stores planning, progress and Studio build commands; it is not a complete place backup.
 
 ## Start here
+
+- [Current greybox progress](GREYBOX_PROGRESS.md): completed geometry, verified checks, saved place versions and the next learner checkpoint. Read this after the original handoff for current implementation status.
 
 - [Greybox session handoff](SESSION_HANDOFF_GREYBOX.md): full conversation summary and beginner checkpoints for the next guided session.
 - [First-playable scope and build plan](FIRST_PLAYABLE_BUILD_PLAN.md): consolidated gameplay, ordered build milestones, acceptance checks and open execution details.
@@ -35,3 +37,4 @@ Agree the remaining core rules → build and test a greybox round → validate s
 Detailed art production, progression, classes, additional hunters and monetization follow validation of the core experience. Exact budgets, schedule, device baseline and tuning remain open.
 
 See the current decision record for the next open discussion. Proposed answers remain proposals until the creator agrees.
+
