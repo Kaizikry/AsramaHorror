@@ -6,13 +6,15 @@ A Malaysian boarding-school stealth horror game being designed for solo through 
 
 ## Start here
 
+- [First-playable scope and build plan](FIRST_PLAYABLE_BUILD_PLAN.md): consolidated gameplay, ordered build milestones, acceptance checks and open execution details.
 - [Current decisions and first playable](DECISIONS_AND_FIRST_PLAYABLE.md): the authoritative record of agreed gameplay, proposed implementation details, a map connection sketch and the next open decision.
 - [Original roadmap and design review](DEVELOPMENT_ROADMAP_DRAFT.md): historical analysis and production guidance. It predates the decision to remove headcount and reduce the maximum round size to four. Its superseded mechanics are not current requirements.
 
 ## Agreed foundation
 
 - First-person exploration with comfortable mobile camera movement.
-- Stamina-based sprinting, automatic recovery and mobile tap-to-toggle sprint.
+- Walking, stamina-based sprinting with automatic recovery, and crouching; mobile sprint/crouch toggles.
+- Unlimited-battery flashlights and readable environmental lighting.
 - Vision-based detection with a brief warning before Wan chases.
 - Last-seen-position investigation and local search after breaking sight.
 - Steel locker hiding, with witnessed entry allowing Wan to check the locker.
@@ -23,6 +25,7 @@ A Malaysian boarding-school stealth horror game being designed for solo through 
 - No headcount or compulsory periodic returns to the dorm.
 - No hard round timer in the first playable; completion times will be measured during testing.
 - Individual escapes through a gate that stays unlocked for the team for that round.
+- A brief skippable introduction, objective checklist, contextual controls and room signs.
 
 ## Development approach
 
