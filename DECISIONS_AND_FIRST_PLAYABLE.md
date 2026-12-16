@@ -7,6 +7,7 @@ This is the current design direction. It supersedes conflicting proposals in DEV
 ## Confirmed by the creator
 
 - Develop toward a proper public game, starting with a small scope.
+- Onboarding uses a brief skippable introduction in Dorm 8, an objective checklist, contextual controls, room signs and readable spotting cues. Wan starts away from the dorm. The creator accepted this approach, including no mandatory tutorial chores or permanent item markers.
 - Discuss details one at a time before settling the first playable.
 - Remove the headcount mechanic. Exploration must not be interrupted by compulsory returns to the dorm.
 - Center play on exploring the school, avoiding Wan's detection, and being chased when he sees the player.
@@ -49,13 +50,13 @@ Proposed loop: explore → discover useful information or an item → navigate a
 
 The core detection, pursuit, hiding, capture and escape rules are agreed below. Exact timing, speeds, interaction distances and detailed feedback still require design and playtesting.
 
-## Candidate first playable — for discussion
+## First-playable scope review
 
-These are recommendations, not a completed scope agreement:
+The agreed gameplay is consolidated in [FIRST_PLAYABLE_BUILD_PLAN.md](FIRST_PLAYABLE_BUILD_PLAN.md). This overview mixes confirmed features and explicitly identified presentation recommendations:
 
 - One compact school section with connected paths and at least one route around the hunter. Use a dorm, corridors and a few useful rooms rather than the full campus.
 - One NPC Wan with patrol, readable sight detection, chase, last-known-position search and return to patrol. Behavior can begin simply and expand as tests require.
-- First-person controls, stamina sprint and mobile tap-to-toggle; remaining movement and interaction details still need agreement.
+- First-person controls, walking, stamina sprint, crouching and the agreed gate/locker interactions. Numerical tuning and exact UI layout remain open.
 - One clearly communicated hiding interaction. Escaping pursuit should involve player decisions rather than a hunter that always knows the player's current location.
 - One shared gate key from the office and a four-digit code from the prep-room note, entered at the back-gate keypad. The mamak remains the proposed destination; the prototype ending presentation needs agreement.
 - Three personal chances, automatic recovery after catches one and two, and elimination on catch three, using the confirmed solo/co-op outcomes.
@@ -133,6 +134,6 @@ Crouching behavior settled: slower movement, lowered character and first-person 
 
 Gate interaction settled: Wan and the world stay active while the keypad is used; the operator remains vulnerable. Closing the keypad or moving away exits immediately, and capture closes it. Show the code journal alongside large mobile keypad buttons. One player operates the keypad at a time. A simple gate interaction applies the shared key; key use and successful code entry work in either order. Accepted progress persists for the round, and both requirements unlock the gate for the team. Wrong codes give clear feedback and a short retry delay without resetting collected objectives. Exact interaction range and retry delay remain tuning values. Release keypad occupancy if its operator leaves, is caught or disconnects.
 
-Next decision: first-round onboarding. Recommend a brief, skippable objective/controls card in Dorm 8, followed by a compact checklist: find the gate key, discover the code, unlock the back gate and escape. Show contextual PC/touch prompts near interactable objects, readable room signs, and a clear spotting warning. Use ordinary play to teach the rest, without a mandatory tutorial quest, lengthy cutscene or compulsory return to the dorm. Start Wan away from the dorm so players can orient themselves; this is not permanent invulnerability. Mark shared discoveries and completed gate requirements clearly. Avoid permanent through-wall item markers in the initial test so exploration remains meaningful. Test with unfamiliar players without live coaching. This onboarding approach remains proposed pending agreement.
+Onboarding settled: a brief skippable goal/controls introduction in Dorm 8, a compact objective checklist, contextual PC/touch interaction prompts, readable room signs and clear spotting feedback. Wan starts away from the dorm to allow orientation, without granting permanent invulnerability. Use ordinary play rather than compulsory tutorial chores, long cutscenes or permanent through-wall item markers. Test unfamiliar players without live coaching.
 
-Then resolve idle-player handling, first-playable acceptance criteria, team capacity and the immediate greybox/art work plan. Review the complete scope together before implementation; numerical tuning can be decided through testing.
+Scope review and execution plan: see [FIRST_PLAYABLE_BUILD_PLAN.md](FIRST_PLAYABLE_BUILD_PLAN.md) for the consolidated feature list, ordered milestones, acceptance checks and proposed session defaults. Core gameplay decisions are agreed; engineering details and operational defaults remain clearly marked as proposals. Confirm team capacity and a baseline phone before calendar estimates. No implementation has started.
