@@ -1,0 +1,33 @@
+local movement=game:GetService("ReplicatedStorage"):WaitForChild("AsramaMovement")
+local Config=require(movement.Config)
+local State=require(movement.StaminaState)
+local function advance(state,seconds,requested,moving,dt)
+ dt=dt or 1/60
+ local count=math.floor(seconds/dt+0.5)
+ for _=1,count do State.step(state,dt,requested,moving) end
+end
+local idle=State.new()
+advance(idle,8,true,false)
+assert(idle.Stamina==Config.MaxStamina,"Standing still drained stamina")
+local s=State.new()
+advance(s,6,true,true)
+assert(s.Stamina==0 and s.Exhausted and not s.Sprinting,"Exhaustion did not return to walking")
+advance(s,3,true,true)
+assert(not s.Sprinting and s.Stamina>25,"Held input restarted sprint automatically or prevented recovery")
+State.step(s,0.1,false,true)
+State.step(s,0.1,true,true)
+assert(s.Sprinting,"Sprint did not restart after release and recovery")
+local recovery=State.new()
+advance(recovery,2,true,true)
+local before=recovery.Stamina
+advance(recovery,0.5,false,true)
+assert(math.abs(recovery.Stamina-before)<0.001,"Recovery delay was skipped")
+advance(recovery,2,false,true)
+assert(recovery.Stamina>before,"Stamina did not recover while walking")
+advance(recovery,10,false,false)
+assert(recovery.Stamina==Config.MaxStamina,"Recovery did not clamp at max")
+local a,b=State.new(),State.new()
+advance(a,2,true,true,1/30)
+advance(b,2,true,true,1/120)
+assert(math.abs(a.Stamina-b.Stamina)<0.001,"Drain depends on frame rate")
+return "Passed: idle, exhaustion, held-input lockout, restart, recovery delay, recovery while walking, clamping and frame-rate independence."
