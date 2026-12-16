@@ -2,7 +2,7 @@
 
 A Malaysian boarding-school stealth horror game being designed for solo through four players. Explore after lights out, avoid Warden Wan, and find a gate key and four-digit code to escape.
 
-**Status:** guided greybox development. The saved Studio test place contains the corridor loop, two-entrance objective rooms, Dorm 8, a gate approach, cover and four locker placeholders. First-person camera and stamina sprinting are implemented. Crouching, flashlight, objectives, Wan, locker interactions and final art remain pending. The repository stores planning, progress, build commands and gameplay source; it is not a complete place backup.
+**Status:** guided greybox development. The saved Studio test place contains the corridor loop, two-entrance objective rooms, Dorm 8, a gate approach, cover and four locker placeholders. First-person camera, stamina sprinting and crouching are implemented. Flashlight, objectives, Wan, locker interactions and final art remain pending. The repository stores planning, progress, build commands and gameplay source; it is not a complete place backup.
 
 ## Start here
 
