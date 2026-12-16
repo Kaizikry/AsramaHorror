@@ -17,8 +17,8 @@ for _, s in {
  {"Tall_North",2,9,5,23,5.5,55.5},
  {"Tall_East",5,9,2,63.5,5.5,32},
  {"Tall_South",2,9,5,39,5.5,-3.5},
- {"Low_West",5,2.5,3,3.5,2.25,32},
- {"Low_South",3,2.5,5,23,2.25,3.5},
+ {"Low_West",5,3.5,3,3.5,2.75,32},
+ {"Low_South",3,3.5,5,23,2.75,3.5},
 } do
  local low=s[1]:sub(1,3)=="Low"
  part(cover,s[1],Vector3.new(s[2],s[3],s[4]),Vector3.new(s[5],s[6],s[7]),low and Color3.fromRGB(185,155,110) or Color3.fromRGB(135,145,140))
@@ -51,3 +51,5 @@ end
 cover.Parent=workspace
 lockers.Parent=workspace
 return "Added four tall cover pieces, two low cover pieces and four numbered static locker placeholders."
+
+
