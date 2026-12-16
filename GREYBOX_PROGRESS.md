@@ -29,5 +29,14 @@ Current learner checkpoint: manually insert `GB_CorridorFloor_01`, Size (12, 1, 
 
 The completed floor checkpoint supersedes the manual-insertion instructions above.
 
+### Corridor side walls completed
+
+- Learner confirmed walking smoothly from the spawn onto the floor and back.
+- At the learner's request, added `GB_CorridorWall_West_01` and `GB_CorridorWall_East_01` in Workspace.
+- Each wall is 1×12×40 studs, centered at (-6.5, 7, 26) and (6.5, 7, 26), respectively; both are anchored, collidable grey SmoothPlastic.
+- Walls sit alongside the floor: 12 studs of clear passage, 12 studs tall above floor level, both ends open. These are starting dimensions to test, not locked design values.
+- Verified both walls through property inspection and a scene capture. Saved to Roblox as place version **7**.
+- Next checkpoint: learner walks the corridor, tries moving against each side wall to confirm collision, and reports whether the passage feels comfortable. No wall walking test or multiplayer width test has passed yet. After that, extend the corridor toward the loop in a small next lesson.
+
 This file records lesson progress only. It does not back up Studio geometry.
 
