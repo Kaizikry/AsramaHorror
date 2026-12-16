@@ -21,6 +21,7 @@ A Malaysian boarding-school stealth horror game being designed for solo through 
 - Key hook in Bilik Warden; code note on Bilik Prep's noticeboard.
 - One floor with a corridor loop and two entrances to each objective room.
 - No headcount or compulsory periodic returns to the dorm.
+- No hard round timer in the first playable; completion times will be measured during testing.
 
 ## Development approach
 
@@ -28,4 +29,4 @@ Agree the remaining core rules → build and test a greybox round → validate s
 
 Detailed art production, progression, classes, additional hunters and monetization follow validation of the core experience. Exact budgets, schedule, device baseline and tuning remain open.
 
-The next discussion is whether the first playable needs a hard round timer. Proposed answers remain proposals until the creator agrees.
+The next discussion is how individual escapes and co-op round completion work. Proposed answers remain proposals until the creator agrees.
