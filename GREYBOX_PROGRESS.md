@@ -50,5 +50,15 @@ The completed floor checkpoint supersedes the manual-insertion instructions abov
 - Build command source is recorded in `studio/extend_corridor_loop.luau`. It only creates this extension and refuses to run if the model already exists; it is not a full place backup or an in-game script.
 - Next learner checkpoint: walk one complete lap in each direction without jumping, check all four corners, and report any snag or confusing turn. Actual character lap, multiplayer passing and mobile comfort remain unverified. After this checkpoint add the rooms with two entrances each, then the dorm/gate branches in small lessons.
 
-This file records lesson progress. Roblox holds the saved place; the extension build command alone is not a complete backup of Studio geometry.
+### Objective rooms built
+
+- Learner confirmed a smooth complete lap of the corridor loop in both directions.
+- Added `Workspace.GB_BilikPrep` (pale blue, west side) and `Workspace.GB_BilikWarden` (sand color, east side). Each has a 24×64-stud floor, 12-stud walls and two open entrances, 8 studs wide and 8 studs high.
+- Prep connects southwest/northwest junctions at Z=0/52 through X=-6.5. Warden connects southeast/northeast junctions at Z=0/52 through X=66.5. Floors and thresholds remain level at Y=1. Both rooms can be bypassed using the original corridor loop.
+- Replaced only the inspected west corner wall sections and shortened the inspected east outer wall to create entrances. Added labeled jambs, lintels and thresholds. Signs on both sides of each lintel name the room and Pintu A/B; they do not render through walls.
+- Static verification passed: 20 clearance sweeps covering both room routes and the original loop in both directions, 818 floor samples at Y=1, anchored/collidable geometry, all eight sign faces and retained shared middle walls. Overhead scene capture verified the layout.
+- Saved to Roblox as version **9**. Source command: `studio/add_objective_rooms.luau`; run only after the corridor extension, and never rerun on existing rooms.
+- Next learner checkpoint: enter each room through Pintu A and leave through Pintu B, then reverse the route. Verify no jumping/snags and readable room names. Actual character passage and phone sign readability remain unverified. Rooms are empty greyboxes; key/code interactions and interior cover are later work. Then build Dorm 8 and the gate approach.
+
+This file records lesson progress. Roblox holds the saved place; build commands alone are not a complete backup of Studio geometry.
 
