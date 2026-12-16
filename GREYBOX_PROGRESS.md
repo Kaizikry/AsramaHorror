@@ -72,5 +72,16 @@ The completed floor checkpoint supersedes the manual-insertion instructions abov
 - Saved to Roblox as version **10**. Command source: `studio/add_dorm_and_gate_approach.luau`; it requires the previous steps and refuses to rerun over existing branches. No publication or complete local place backup was made.
 - Next learner checkpoint: start in Dorm 8, walk through both objective rooms to Pintu Belakang, move around cover to the closed gate/keypad, then retreat to the loop and return to Dorm 8. Report any snag, confusing sign or tight turn. Actual character navigation of the new branches and multiplayer/mobile comfort remain unverified. Then add route cover and four distributed locker placeholders, followed by the agreed player controls in later checkpoints.
 
+### Corridor cover and locker placeholders built
+
+- Learner confirmed walking from Dorm 8 through both rooms to the gate and back, including the gate cover turn, is smooth.
+- Added `Workspace.GB_CorridorCover`: four tall solid pieces (one per corridor leg, 9 studs tall above the floor) and two low pieces (west and south legs, 2.5 studs tall above the floor). Pieces project five studs into the 12-stud corridor, leaving seven studs to pass. These are adjustable prototype sizes.
+- Added exactly four numbered solid locker placeholders in `Workspace.GB_LockerPlaceholders`: west (-4.5,4.75,42), north (43,4.75,56.5), east (64.5,4.75,12), south (12,4.75,-4.5). Each is 4 studs wide, 3 deep, 7.5 tall, facing into its corridor. Static front labels show Locker 01–04. No interaction, occupancy, hiding or NPC behavior is implemented.
+- Static checks passed: 72 clearance sweeps around cover in both directions, across room/branch routes and to all four locker fronts; 1,056 level floor samples at Y=1; four tall cover sightline tests and two low cover tests. Low cover blocks the tested low-height rays while leaving standing-height rays clear. This does not validate future crouch dimensions or Wan detection.
+- New geometry is anchored/collidable and sits on the floor. Scene capture verified distribution; a close-up checked Locker 01's label.
+- Build command source: `studio/add_cover_and_locker_placeholders.luau`; it requires the previous map steps and refuses to rerun over existing cover/lockers.
+- Saved successfully to Roblox as version **11**; no publication performed.
+- Next learner checkpoint: walk the loop in both directions around the new cover, approach each numbered locker and check room/dorm/gate access. Report tight passages, snags or unclear labels. Multiplayer passing, mobile comfort and actual cover concealment remain unverified. After this check, begin a small first-person/player-control lesson; stamina and crouching remain included in the agreed scope.
+
 This file records lesson progress. Roblox holds the saved place; build commands alone are not a complete backup of Studio geometry.
 
