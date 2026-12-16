@@ -29,7 +29,7 @@ This is the current design direction. It supersedes conflicting proposals in DEV
 - The first playable has no hard round timer. Completion time will be measured during tests; a deadline is a possible later change rather than a current rule.
 - The creator accepted a single-floor corridor loop with two entrances to each objective room. The map contains Dorm 8, Bilik Prep, Bilik Warden, connecting corridors and the back gate. Room dimensions, exact cover and locker positions remain greybox decisions.
 - Malam Sama Opah and Monochrome are creator-supplied references for exploration and evading a hunter. This does not imply copying all their features or adopting an unverified description of their mechanics.
-- The creator broadly accepts the earlier recommendations, except headcount. Specific unprovided facts such as team size, experience, budget and weekly availability remain unknown.
+- The creator is developing alone and is a beginner in Roblox Studio and Luau. They want step-by-step guidance starting with the greybox map. Budget, weekly availability and the baseline test phone remain unknown. The creator broadly accepts the earlier recommendations, except the explicitly revised features above.
 
 ## Consequences of removing headcount
 
@@ -136,4 +136,4 @@ Gate interaction settled: Wan and the world stay active while the keypad is used
 
 Onboarding settled: a brief skippable goal/controls introduction in Dorm 8, a compact objective checklist, contextual PC/touch interaction prompts, readable room signs and clear spotting feedback. Wan starts away from the dorm to allow orientation, without granting permanent invulnerability. Use ordinary play rather than compulsory tutorial chores, long cutscenes or permanent through-wall item markers. Test unfamiliar players without live coaching.
 
-Scope review and execution plan: see [FIRST_PLAYABLE_BUILD_PLAN.md](FIRST_PLAYABLE_BUILD_PLAN.md) for the consolidated feature list, ordered milestones, acceptance checks and proposed session defaults. Core gameplay decisions are agreed; engineering details and operational defaults remain clearly marked as proposals. Confirm team capacity and a baseline phone before calendar estimates. No implementation has started.
+Scope review and execution plan: see [FIRST_PLAYABLE_BUILD_PLAN.md](FIRST_PLAYABLE_BUILD_PLAN.md) for the consolidated feature list, ordered milestones, acceptance checks and proposed session defaults. Core gameplay decisions are agreed; engineering details and operational defaults remain clearly marked as proposals. The creator is a solo beginner; confirm weekly availability and a baseline phone before calendar estimates. No implementation has started. The user requested a new guided greybox session; begin from [SESSION_HANDOFF_GREYBOX.md](SESSION_HANDOFF_GREYBOX.md), which preserves the design and beginner lesson checkpoints.
