@@ -4,7 +4,10 @@ local RunService=game:GetService("RunService")
 local movement=ReplicatedStorage:WaitForChild("AsramaMovement")
 local Config=require(movement.Config)
 local StaminaState=require(movement.StaminaState)
+local Headroom=require(movement.Headroom)
+local AvatarAbilities=require("@rbx/AvatarAbilities")
 local remote=movement.SprintRequest
+local crouchRemote=movement.CrouchRequest
 local states={}
 
 local function characterAdded(player,character)
@@ -18,12 +21,33 @@ local function characterAdded(player,character)
  if not controller then warn("Asrama sprint requires Character Controller Library in Avatar Settings > Movement"); return end
  local humanoid=character:FindFirstChildOfClass("Humanoid")
  if not humanoid then return end
- states[player]={character=character,controller=controller,humanoid=humanoid,state=StaminaState.new(),requested=false,lastRequest=0,publishTimer=0}
+ local manager=AvatarAbilities.waitForAbilityManager(character)
+ while not manager and character.Parent and os.clock()<deadline do
+  task.wait()
+  manager=AvatarAbilities.waitForAbilityManager(character)
+ end
+ if player.Character~=character then return end
+ if not manager then warn("Asrama movement ability manager did not initialize");return end
+ local crouch=AvatarAbilities.getAbilityConfigurationForCharacter(character,"Crouching")
+ while not crouch and character.Parent and os.clock()<deadline do
+  task.wait()
+  crouch=AvatarAbilities.getAbilityConfigurationForCharacter(character,"Crouching")
+ end
+ if not crouch then warn("Asrama crouch requires the AvatarAbilities beta");return end
+ crouch:SetAttribute("SpeedMultiplier",Config.CrouchSpeed/Config.WalkSpeed)
+ crouch:SetAttribute("HeightOffsetPercentR15",Config.CrouchHeightOffsetPercent)
+ -- Keep only the controls this prototype implements; removal also clears default hints.
+ for _, name in {"Sprinting","Jumping","Grab","Hold","TriggerHeld","Throw","OrientHeld","PositionHeld"} do
+  if manager:HasAbility(name) then manager:RemoveAbility(name) end
+ end
+ character:SetAttribute("StandingHeight",Headroom.measure(character))
+ states[player]={character=character,controller=controller,humanoid=humanoid,state=StaminaState.new(),requested=false,lastRequest=0,publishTimer=0,crouched=false,crouchRequested=false,lastCrouchRequest=0}
  controller.BaseMoveSpeed=Config.WalkSpeed
  character:SetAttribute("Stamina",Config.MaxStamina)
  character:SetAttribute("Sprinting",false)
  character:SetAttribute("SprintExhausted",false)
  character:SetAttribute("MoveSpeed",Config.WalkSpeed)
+ character:SetAttribute("Crouching",false)
 end
 
 local function playerAdded(player)
@@ -50,22 +74,36 @@ remote.OnServerEvent:Connect(function(player,wanted)
  record.requested=wanted
 end)
 
+crouchRemote.OnServerEvent:Connect(function(player,wanted)
+ if typeof(wanted)~="boolean" then return end
+ local record=states[player]
+ if not record or record.character~=player.Character or record.humanoid.Health<=0 then return end
+ local now=os.clock()
+ if wanted and now-record.lastCrouchRequest<0.08 then return end
+ record.lastCrouchRequest=now
+ record.crouchRequested=wanted
+ record.crouched=wanted or (record.crouched and not Headroom.canStand(record.character))
+ if wanted then record.requested=false end
+end)
+
 RunService.Heartbeat:Connect(function(dt)
  for _, record in states do
   local character=record.character
   local root=character:FindFirstChild("HumanoidRootPart")
   if not root or not character.Parent then continue end
   local alive=record.humanoid.Health>0
-  if not alive then record.requested=false end
+  if not alive then record.requested=false; record.crouchRequested=false;record.crouched=false end
+  if record.crouched and not record.crouchRequested and Headroom.canStand(character) then record.crouched=false end
   local velocity=root.AssemblyLinearVelocity
   local moving=Vector3.new(velocity.X,0,velocity.Z).Magnitude>0.5
-  StaminaState.step(record.state,dt,record.requested and alive,moving)
+  StaminaState.step(record.state,dt,record.requested and alive and not record.crouched,moving)
   local state=record.state
   local speed=state.Sprinting and Config.SprintSpeed or Config.WalkSpeed
   if record.controller.BaseMoveSpeed~=speed then record.controller.BaseMoveSpeed=speed end
   character:SetAttribute("MoveSpeed",speed)
   character:SetAttribute("Sprinting",state.Sprinting)
   character:SetAttribute("SprintExhausted",state.Exhausted)
+  character:SetAttribute("Crouching",record.crouched)
   record.publishTimer+=dt
   if record.publishTimer>=0.1 then
    record.publishTimer=0
@@ -73,3 +111,5 @@ RunService.Heartbeat:Connect(function(dt)
   end
  end
 end)
+
+
