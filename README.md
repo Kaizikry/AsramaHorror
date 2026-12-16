@@ -2,10 +2,11 @@
 
 A Malaysian boarding-school stealth horror game being designed for solo through four players. Explore after lights out, avoid Warden Wan, and find a gate key and four-digit code to escape.
 
-**Status:** pre-production and design discussion. No playable build, Luau implementation or final art has been added to this repository.
+**Status:** pre-production; a solo beginner is starting guided greybox lessons. No playable build, Luau implementation or final art has been added to this repository.
 
 ## Start here
 
+- [Greybox session handoff](SESSION_HANDOFF_GREYBOX.md): full conversation summary and beginner checkpoints for the next guided session.
 - [First-playable scope and build plan](FIRST_PLAYABLE_BUILD_PLAN.md): consolidated gameplay, ordered build milestones, acceptance checks and open execution details.
 - [Current decisions and first playable](DECISIONS_AND_FIRST_PLAYABLE.md): the authoritative record of agreed gameplay, proposed implementation details, a map connection sketch and the next open decision.
 - [Original roadmap and design review](DEVELOPMENT_ROADMAP_DRAFT.md): historical analysis and production guidance. It predates the decision to remove headcount and reduce the maximum round size to four. Its superseded mechanics are not current requirements.
