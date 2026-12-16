@@ -101,7 +101,9 @@ Prioritize confusing detection, impossible escapes, repeated recovery catches, o
 
 ## First session of implementation
 
-Target a walkable, clearly labeled greybox with first-person controls and a basic two-client check. Walk Dorm 8 → Prep → Office → Gate and both directions around the loop. Evaluate corridor width, room exits, corners and crouch cover. Do not measure the session by completing detailed models.
+The creator is a solo beginner and requested step-by-step teaching. Start with a saved or inspected test place, the necessary Studio panels and one anchored floor/corridor section. Walk that section to understand scale before extending the map. See [SESSION_HANDOFF_GREYBOX.md](SESSION_HANDOFF_GREYBOX.md) for the beginner lesson sequence and continuation context.
+
+Across subsequent small lessons, complete the labeled loop and rooms, first-person controls and a basic two-client check. Walk Dorm 8 → Prep → Office → Gate and both directions around the loop. Evaluate corridor width, room exits, corners and crouch cover. Custom crouch/stamina code and a complete map are not prerequisites for the first floor lesson.
 
 The first complete gameplay milestone after that is a peaceful objective → gate → escape → restart loop. Then introduce Wan so route, objective and UI failures can be distinguished from hunter behavior.
 
@@ -134,7 +136,7 @@ Technical correctness alone is insufficient: if players understand the game but 
 
 These can use documented prototype defaults once agreed; they do not require new progression systems:
 
-- **Team capacity:** creator/team skills, weekly availability, budget and ownership. Needed for calendar estimates and task assignment.
+- **Team capacity:** the creator is working alone and is a beginner with Studio and Luau. Teach in small practical checkpoints. Weekly availability, budget and the specific Studio place ownership/backup workflow still need establishing before calendar estimates.
 - **Baseline hardware:** actual phone and PC test access.
 - **Testing session access:** recommend a directly launched private test session rather than building a public lobby or matchmaking now. Late joiners could spectate until the next attempt; this remains a proposal.
 - **Idle/stalling:** no hard timer does not require infinite unattended sessions. For private testing, a host-controlled abort/restart is a recommended practical tool. Public idle handling needs a later explicit decision.
