@@ -109,5 +109,15 @@ The completed floor checkpoint supersedes the manual-insertion instructions abov
 - Saved to Roblox as version **14**; final save check returned NotNeeded. No sprint script errors appeared in Output. Studio emitted an existing Assistant plugin-version mismatch warning; the tools continued working throughout the checks. No publication performed.
 - Next learner checkpoint: F5, hold Shift while walking to drain the bar, release to recover while walking, sprint to exhaustion and retry after recovery with a fresh press. Check the pace and bar readability. On touch, tap Sprint to toggle. Follow with a small crouch checkpoint once sprint feel is verified. Multi-player sprint synchronization, latency, real-device comfort, portrait layout and future round/capture integration remain unverified.
 
+### Crouch checkpoint — movement beta restart pending
+
+- Learner confirmed sprint pacing/recovery and exhaustion returning to walking feel good, then requested crouching.
+- Re-read the installed sprint scripts and inspected live character geometry. The current avatar is R15, uses ControllerManager/GroundController, and has a standing head around Y=5.5 on the Y=1 floor. Crouching must reduce actual body height as well as viewpoint; a camera-only offset is insufficient.
+- Confirmed the newer `AvatarAbilities Character Controller Library` beta was unchecked in File > Beta Features, even though the older CCL movement option is enabled for the experience. This explains the missing newer ability APIs noted in the sprint checkpoint.
+- Checked that the place had no unsaved changes, enabled only that beta and clicked Save in Beta Features. Studio now displays a Restart Studio dialog stating that beta features will not activate until restart. Did not restart or close Studio automatically. Asked the learner to click Restart, reopen Asrama if needed and report readiness.
+- No crouch scripts or character geometry changes have been installed. Existing saved game remains version 14; the beta preference is a local Studio setting, not a place/source backup.
+- On return: rediscover Studio (its ID may change), verify the intended Asrama place and inspect the newly available library/configurations. Use supported Crouching/controller APIs rather than old rig-joint or camera-only hacks. Recheck the existing custom sprint against new built-in Sprinting/input behavior to prevent doubled speed or conflicting controls.
+- Required next checks: slower crouch movement without stamina cost; physical body and first-person viewpoint lower smoothly; tall versus low cover concealment follows geometry; Ctrl/touch toggle; standing is blocked under low ceilings; sprint stands only with sufficient headroom; toggles do not fight; stance resets cleanly on respawn; first-person comfort and current sprint behavior remain intact. Exact crouch speed/height remain prototype tuning.
+
 This file records lesson progress. Roblox holds the saved place; build commands and gameplay scripts alone are not a complete backup of Studio geometry and experience settings.
 
