@@ -38,5 +38,17 @@ The completed floor checkpoint supersedes the manual-insertion instructions abov
 - Verified both walls through property inspection and a scene capture. Saved to Roblox as place version **7**.
 - Next checkpoint: learner walks the corridor, tries moving against each side wall to confirm collision, and reports whether the passage feels comfortable. No wall walking test or multiplayer width test has passed yet. After that, extend the corridor toward the loop in a small next lesson.
 
-This file records lesson progress only. It does not back up Studio geometry.
+### Corridor loop built
+
+- Learner confirmed the first corridor feels comfortable and both walls block movement correctly.
+- User requested direct loop construction and use of Roblox development, fullstack development and ponytail skills. Loaded the available `roblox-game` and `ponytail` skills, and current Studio guidance. No fullstack development skill was found in the installed skill directories. Roblox skill companion workflow/template files were also absent; current official Studio documentation supplies the geometry guidance.
+- Added `Workspace.GB_CorridorLoop` with 12 named, anchored, collidable parts: three floor sections, eight walls and a muted green enclosed courtyard placeholder.
+- Existing corridor remains the west leg. Centerline corner positions (X,Z) are (0,0), (0,52), (60,52), (60,0). Corridors are 12 studs clear, floors top out at Y=1, and walls rise 12 studs above them. North denotes positive Z in these temporary names.
+- The existing spawn pad is the southwest floor junction; it was not covered with overlapping floor geometry. Its south entrance remains open for a later branch. The old `M0_TestRoom` remains outside the loop and is not a completed Dorm 8.
+- Static checks passed: 116 downward samples found floor at Y=1; a 4×5×4-stud block swept along all four centerline legs in both directions without obstruction; courtyard wall checks passed on four sides; all new parts are anchored/collidable. Overhead scene capture verified the rectangular loop.
+- Saved successfully to Roblox as place version **8**; no publication performed.
+- Build command source is recorded in `studio/extend_corridor_loop.luau`. It only creates this extension and refuses to run if the model already exists; it is not a full place backup or an in-game script.
+- Next learner checkpoint: walk one complete lap in each direction without jumping, check all four corners, and report any snag or confusing turn. Actual character lap, multiplayer passing and mobile comfort remain unverified. After this checkpoint add the rooms with two entrances each, then the dorm/gate branches in small lessons.
+
+This file records lesson progress. Roblox holds the saved place; the extension build command alone is not a complete backup of Studio geometry.
 
