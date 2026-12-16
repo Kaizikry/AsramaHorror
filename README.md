@@ -1,0 +1,31 @@
+# Asrama: Lampu Padam
+
+A Malaysian boarding-school stealth horror game being designed for solo through four players. Explore after lights out, avoid Warden Wan, and find a gate key and four-digit code to escape.
+
+**Status:** pre-production and design discussion. No playable build, Luau implementation or final art has been added to this repository.
+
+## Start here
+
+- [Current decisions and first playable](DECISIONS_AND_FIRST_PLAYABLE.md): the authoritative record of agreed gameplay, proposed implementation details, a map connection sketch and the next open decision.
+- [Original roadmap and design review](DEVELOPMENT_ROADMAP_DRAFT.md): historical analysis and production guidance. It predates the decision to remove headcount and reduce the maximum round size to four. Its superseded mechanics are not current requirements.
+
+## Agreed foundation
+
+- First-person exploration with comfortable mobile camera movement.
+- Stamina-based sprinting, automatic recovery and mobile tap-to-toggle sprint.
+- Vision-based detection with a brief warning before Wan chases.
+- Last-seen-position investigation and local search after breaking sight.
+- Steel locker hiding, with witnessed entry allowing Wan to check the locker.
+- Three personal chances: automatic recovery after two catches, elimination on the third.
+- Shared gate key access and a shared code journal, with manual keypad entry.
+- Key hook in Bilik Warden; code note on Bilik Prep's noticeboard.
+- One floor with a corridor loop and two entrances to each objective room.
+- No headcount or compulsory periodic returns to the dorm.
+
+## Development approach
+
+Agree the remaining core rules → build and test a greybox round → validate solo and 2/3/4-player play → produce a representative section at intended visual/audio quality → expand into a focused public release → beta and limited launch.
+
+Detailed art production, progression, classes, additional hunters and monetization follow validation of the core experience. Exact budgets, schedule, device baseline and tuning remain open.
+
+The next discussion is whether the first playable needs a hard round timer. Proposed answers remain proposals until the creator agrees.
