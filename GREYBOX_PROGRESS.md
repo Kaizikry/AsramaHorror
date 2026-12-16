@@ -60,5 +60,17 @@ The completed floor checkpoint supersedes the manual-insertion instructions abov
 - Saved to Roblox as version **9**. Source command: `studio/add_objective_rooms.luau`; run only after the corridor extension, and never rerun on existing rooms.
 - Next learner checkpoint: enter each room through Pintu A and leave through Pintu B, then reverse the route. Verify no jumping/snags and readable room names. Actual character passage and phone sign readability remain unverified. Rooms are empty greyboxes; key/code interactions and interior cover are later work. Then build Dorm 8 and the gate approach.
 
+### Dorm 8 and gate approach built
+
+- Learner confirmed both objective rooms are smooth to walk through in both directions and their signs are readable.
+- Added lavender `Workspace.GB_Dorm8`: a 32×32-stud room south of the southwest junction, a 12-stud-wide connector and an 8×8-stud doorway with a Dorm 8 sign. Floors remain at Y=1.
+- Preserved the inspected original test room at `ServerStorage.GreyboxArchive.M0_TestRoom`; it is no longer active map geometry. No scripts were found within it.
+- Moved the existing spawn to (0,0.5,-34) in Dorm 8, made the spawn pad invisible/noncollidable, and replaced its old junction footprint with a normal floor part. A live playtest verified the character spawned inside Dorm 8 at approximately (0,3.97,-34); stopped the playtest afterward.
+- Added green `Workspace.GB_GateApproach` north of the northeast junction, through an 8×8-stud signed opening. A 12-stud connector leads into a recessed 28×18-stud landing with solid cover, a closed gate block and a labeled keypad block. Gate/keypad are static placeholders without interactions or escape logic.
+- Initial clearance check identified contact at the turn around cover. Shortened cover from 10 to 8 studs; repeated checks passed. There are now seven studs between cover end and the end wall.
+- Final static checks passed: 30 clearance sweeps through branches, both objective rooms and loop routes; 999 floor samples at Y=1; approach cover blocks the tested direct sightline; gate blocks the end; all new geometry is anchored/collidable and signs are occluded by walls.
+- Saved to Roblox as version **10**. Command source: `studio/add_dorm_and_gate_approach.luau`; it requires the previous steps and refuses to rerun over existing branches. No publication or complete local place backup was made.
+- Next learner checkpoint: start in Dorm 8, walk through both objective rooms to Pintu Belakang, move around cover to the closed gate/keypad, then retreat to the loop and return to Dorm 8. Report any snag, confusing sign or tight turn. Actual character navigation of the new branches and multiplayer/mobile comfort remain unverified. Then add route cover and four distributed locker placeholders, followed by the agreed player controls in later checkpoints.
+
 This file records lesson progress. Roblox holds the saved place; build commands alone are not a complete backup of Studio geometry.
 
