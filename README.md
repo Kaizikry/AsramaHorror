@@ -6,6 +6,8 @@ A Malaysian boarding-school stealth horror game being designed for solo through 
 
 ## Start here
 
+- [Next session: movement failure and gate/keypad](SESSION_HANDOFF_GATE_AND_MOVEMENT.md): latest learner request, current implementation and priorities. Read this first when continuing.
+
 - [Current greybox progress](GREYBOX_PROGRESS.md): completed geometry, verified checks, saved place versions and the next learner checkpoint. Read this after the original handoff for current implementation status.
 
 - [Greybox session handoff](SESSION_HANDOFF_GREYBOX.md): full conversation summary and beginner checkpoints for the next guided session.
