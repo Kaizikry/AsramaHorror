@@ -13,6 +13,9 @@ These files are copies of the scripts installed in the Studio test place. This d
 | `ReplicatedStorage/AsramaFlashlight/Protocol.luau` | `ReplicatedStorage.AsramaFlashlight.Protocol` (ModuleScript) |
 | `ServerScriptService/AsramaFlashlight.server.luau` | `ServerScriptService.AsramaFlashlight` (Script) |
 | `StarterPlayerScripts/AsramaFlashlight.client.luau` | `StarterPlayer.StarterPlayerScripts.AsramaFlashlight` (LocalScript) |
+| `ServerScriptService/Services/GateKeyService.luau` | `ServerScriptService.Services.GateKeyService` (ModuleScript) |
+| `ServerScriptService/AsramaGateKey.server.luau` | `ServerScriptService.AsramaGateKey` (Script) |
+| `StarterPlayerScripts/AsramaObjectives.client.luau` | `StarterPlayer.StarterPlayerScripts.AsramaObjectives` (LocalScript) |
 
 The folder `ReplicatedStorage.AsramaMovement` also contains the `SprintRequest` and `CrouchRequest` RemoteEvents.
 
@@ -39,3 +42,11 @@ The server validates boolean state and finite unit aim, rate-limits aim updates,
 `tests/flashlight_protocol.spec.luau` checks malformed state/direction rejection and valid direction normalization. One-client play verified keyboard/button toggles, server light state, vertical camera alignment, invalid request rejection and clean respawn. Small landscape-phone layout was previewed, but real phone comfort and a second player's view of the beam still require testing.
 
 Night lighting uses saved Studio properties and ten static fixtures in `Workspace.GB_NightLighting`, with no runtime lighting script. The one-time Edit command is `studio/setup_night_lighting.luau`; it refuses to run over existing night fixtures. `studio/night_lighting_before.json` records the properties changed from the inspected daytime setup (Color3 values are normalized RGB triples). To revert the pass, restore those properties and remove only GB_NightLighting. This snapshot is not a place backup. Keep the existing Sky and Soft lighting style; the static midnight time does not advance automatically. Recheck brightness and shadows when roofs, final materials, Wan or the target phone are introduced.
+
+Shared gate-key pickup uses `ReplicatedStorage.AsramaObjectives`, a Folder with server-owned boolean attribute `HasGateKey` (initially false). No extra RemoteEvent is required: the native ProximityPrompt invokes the server service. Create the folder and run `studio/add_shared_gate_key.luau` in Edit before installing the scripts. This adds `Workspace.GB_WardenKey`: a desk, hook, label, KeyVisual model and Interact part with CollectPrompt. It also archives the inspected legacy personal-colour HUDClient in ServerStorage.GreyboxArchive; the existing legacy services remain untouched. The new status displays the single shared key instead of five personal key slots.
+
+E/gamepad X or a phone prompt tap takes the key for the whole server. The server checks enabled/collected state, player membership, living character, an eight-stud fixed distance limit (seven-stud visible prompt plus one-stud tolerance), a clear collidable head-to-key ray and request frequency. The claim has no yield, so repeated or simultaneous requests cannot collect it twice. The server hides the key, disables the prompt and updates the world label and shared attribute. Clients read that current attribute on startup and changes, so late arrivals receive the existing status. Progress is not tied to the finder and survives character respawn or player departure within this server attempt.
+
+`GateKeyService.Reset()` restores availability, visuals and shared status. Startup calls it; the future round controller must call it at the start of a new round. There is no round controller or gate-unlock interaction yet, and nothing persists across new servers. Capture/elimination rules will be connected when those systems exist.
+
+`tests/gate_key_pickup.spec.luau` is a developer integration check to run in the Play server. It temporarily moves the first player, checks distance/wall rejection, valid pickup, repeated requests and reset, then restores position. Native E and phone-preview click, replicated HUD state, respawn persistence and a fresh Play reset were checked separately. Two-client/late-join/disconnect playtests and real phone comfort remain pending.
