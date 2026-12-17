@@ -9,6 +9,10 @@ These files are copies of the scripts installed in the Studio test place. This d
 | `ReplicatedStorage/AsramaMovement/Headroom.luau` | `ReplicatedStorage.AsramaMovement.Headroom` (ModuleScript) |
 | `ServerScriptService/AsramaSprint.server.luau` | `ServerScriptService.AsramaSprint` (Script) |
 | `StarterPlayerScripts/AsramaSprint.client.luau` | `StarterPlayer.StarterPlayerScripts.AsramaSprint` (LocalScript) |
+| `ReplicatedStorage/AsramaFlashlight/Config.luau` | `ReplicatedStorage.AsramaFlashlight.Config` (ModuleScript) |
+| `ReplicatedStorage/AsramaFlashlight/Protocol.luau` | `ReplicatedStorage.AsramaFlashlight.Protocol` (ModuleScript) |
+| `ServerScriptService/AsramaFlashlight.server.luau` | `ServerScriptService.AsramaFlashlight` (Script) |
+| `StarterPlayerScripts/AsramaFlashlight.client.luau` | `StarterPlayer.StarterPlayerScripts.AsramaFlashlight` (LocalScript) |
 
 The folder `ReplicatedStorage.AsramaMovement` also contains the `SprintRequest` and `CrouchRequest` RemoteEvents.
 
@@ -28,3 +32,8 @@ The server accepts only a boolean sprint request, limits start-request frequency
 
 `tests/sprint_state.spec.luau` and `tests/crouch_headroom.spec.luau` are developer checks to execute in Studio after the modules exist. They are not runtime game scripts. Real device comfort, varied avatar sizes and multiplayer behavior still need playtests.
 
+The folder `ReplicatedStorage.AsramaFlashlight` also contains the `SetState` RemoteEvent. Flashlight starts on each life; F, gamepad R1 or the touch LIGHT button toggles it. There is no battery, drain or automatic timeout. The Input Action System respects menu/text entry, and PreferredInput chooses hints/buttons. The local camera beam follows the current view without changing the camera, including crouching. A separate replicated head attachment makes the beam visible to teammates; its brightness is suppressed only for its owner to avoid doubling their light.
+
+The server validates boolean state and finite unit aim, rate-limits aim updates, and derives origin from the server character's head. It never accepts a client light position, range or brightness. Death turns the beam off; respawn creates a fresh beam and reuses one local source/UI. Config holds provisional brightness 4, range 45, angle 65 and shadows enabled, with aim sent at 10 Hz. No Wan detection or flashlight alert behavior is connected. Final night lighting remains a later task; the saved greybox keeps its daytime lighting.
+
+`tests/flashlight_protocol.spec.luau` checks malformed state/direction rejection and valid direction normalization. One-client play verified keyboard/button toggles, server light state, vertical camera alignment, invalid request rejection and clean respawn. Small landscape-phone layout was previewed, but real phone comfort and a second player's view of the beam still require testing.
