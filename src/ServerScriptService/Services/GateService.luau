@@ -10,13 +10,14 @@ local gate=approach.Gate_Placeholder
 local keyAnchor=approach.KeyInteract
 local padAnchor=approach.KeypadInteract
 local remote=state:WaitForChild("GateRequest")
+local roundView=game:GetService("ReplicatedStorage"):WaitForChild("AsramaRound")
 local Gate={}
 local connected=false
 local lastRequest={}
 local timer=0
 
 local function tell(player,kind,message)
- remote:FireClient(player,kind,message)
+ remote:FireClient(player,kind,message,roundView:GetAttribute("RoundId"))
 end
 local function update()
  local key=state:GetAttribute("GateKeyApplied")==true
@@ -103,7 +104,8 @@ function Gate.Init()
  Gate.Reset()
  keyAnchor.ApplyKeyPrompt.Triggered:Connect(Gate.ApplyKey)
  padAnchor.KeypadPrompt.Triggered:Connect(Gate.OpenKeypad)
- remote.OnServerEvent:Connect(function(player,action,code)
+ remote.OnServerEvent:Connect(function(player,action,code,roundId)
+  if roundId~=roundView:GetAttribute("RoundId") then return end
   -- Cancel bypasses rate limiting so an operator can always release promptly.
   if action=="Close" then Gate.Release(player);return end
   if action~="Submit" then return end

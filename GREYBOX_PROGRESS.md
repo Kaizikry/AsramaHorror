@@ -204,4 +204,25 @@ The completed floor checkpoint supersedes the manual-insertion instructions abov
 - Saved Studio successfully as version **34**, without publishing. Current handoff: SESSION_HANDOFF_GATE_COMPLETE.md. Source/docs are saved locally and the authorized GitHub save is verified separately. No complete local place backup.
 - Next learner checkpoint: F5 and check stamina/Shift/Ctrl; collect key and record note; apply key at the lock, enter a wrong keypad code, then the shared journal code. Confirm gate unlock, Q/X cancellation and moving-away close. If movement stays in loading, restart Play and report the visible message. After this checkpoint, scope individual exit/results/restart separately.
 
+### Gate/movement accepted; escape and round session requested
+
+- Learner confirmed: "The gate opens and the movement controls are back."
+- Requested individual escape, results and a round restart in a new session. Prepared SESSION_HANDOFF_ESCAPE_AND_ROUNDS.md with agreed individual/team outcomes, existing reset interfaces, eligibility/startup integration points, verification needs and current tooling limits.
+- Gate checkpoint source/docs are verified on GitHub main at 23dbac5e7a03a091063603ba8103075f23ceefe1. This newer confirmation/handoff is recorded locally after that commit.
+- No escape/results/round implementation or Studio changes were made while preparing the new session. Saved gameplay checkpoint remains version 34, not published.
+
 This file records lesson progress. Roblox holds the saved place; build commands and gameplay scripts alone are not a complete backup of Studio geometry and experience settings.
+
+### Individual escape/results/restart — 17 December 2026
+
+- Implemented the learner's requested next checkpoint in this new session. Preserved gate/key/journal, first-person CCL movement, stamina, crouch, flashlight and routes. Added only a safe landing, rails and exit line beyond the inspected gate.
+- Server-owned Instance roster/phase and round IDs validate individual outward crossings. First co-op escape continues; solo ends immediately; no pending Active/Recovering members ends the round. Personal outcomes remain distinct; any escape gives team success. Escaped players spectate and cannot operate objectives, sprint or light.
+- Chosen prototype defaults: Presence-connected players at round start participate, late joiners wait as spectators, any connected player may restart from Results, one current-round request wins. Death/reset uses ordinary respawn as Recovering, without inventing capture rules. No live-round abort or idle timer.
+- AsramaRound now owns startup and Gate.ResetAttempt. The old gate/key/note entry Scripts are no-ops. New Round clears roster/objectives/journal/operator/retry, relocks gate, generates the definitive Prep code and reloads characters at Dorm 8. Stale round requests/transitions and duplicate restart/crossing are rejected.
+- Passed round_escape and round_restart developer checks; synthetic teammate confirms first-escape continuation, explicitly not real two-client testing. Verified actual character navigation across the gate fired Results without calling the escape function; native NEW ROUND mouse click advanced to round 3. Repeated programmatic restarts and a final fresh-Play restart passed. Camera Custom, movement Ready, stamina HUD and flashlight on were observed after restart. Recovering blocked eligibility without ending a round; solo elimination produced NO ESCAPES.
+- Existing six server checks passed: stamina state, headroom, flashlight protocol, gate key, Prep journal and gate unlock (both requirement orders, leading zeroes, retry and validation). Final fresh Play console had no new game errors.
+- Galaxy A06 previews showed readable result/restart UI in landscape and portrait (Sensor orientation); added a scrolling result roster for long names. Native restart mouse click was checked on desktop. Real touch hardware, real 2/3/4-client spectating, late joins/departures and latency remain pending. Disconnect and late-join paths are implemented but not claimed as real multiplayer playtests.
+- Saved Studio successfully as version **38**, without publishing. Left Edit. Default simulator, stored LandscapeLeft, Sensor game orientation and original Automatic quality / Selected device graphics / Not simulated memory restored. No full local place backup; source is not a full place backup. Existing Roblox package-loading/animation caveats remain.
+- Learner playtest: F5, confirm stamina/Shift/Ctrl, collect key/read note, unlock gate and walk past the green exit line. Check personal Escaped and team count 1. Click NEW ROUND, check Dorm 8, restored controls/light, cleared journal/key and locked gate. Complete a second escape without stopping Play.
+
+- The first GitHub save attempt was blocked because earlier approval covered 15 files. The user subsequently explicitly approved the current 21-file checkpoint upload to Kaizikry/AsramaHorror. Source/progress and the Studio checkpoint are saved; the GitHub result is recorded locally after verification.

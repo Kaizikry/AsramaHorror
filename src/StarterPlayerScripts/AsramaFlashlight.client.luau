@@ -83,7 +83,7 @@ touch.UIButton=button
 touch.Parent=action
 
 local function alive()
- return character and character.Parent and humanoid and humanoid.Health>0
+ return player:GetAttribute("AsramaPlaying")==true and character and character.Parent and humanoid and humanoid.Health>0
 end
 local function refresh()
  local preferred=UserInputService.PreferredInput

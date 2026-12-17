@@ -3,6 +3,7 @@ local storage=game:GetService("ReplicatedStorage"):WaitForChild("AsramaFlashligh
 local Config=require(storage.Config)
 local Protocol=require(storage.Protocol)
 local remote=storage.SetState
+local Eligibility=require(script.Parent.Services.RoundEligibility)
 local records={}
 
 local function clear(player,character)
@@ -55,6 +56,7 @@ remote.OnServerEvent:Connect(function(player,wanted,aim)
  if enabled==nil then return end
  local record=records[player]
  if not record or player.Character~=record.character then return end
+ if enabled and not Eligibility.active(player) then return end
  if enabled then
   if record.humanoid.Health<=0 then return end
   local now=os.clock()

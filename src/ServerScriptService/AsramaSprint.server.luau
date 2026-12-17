@@ -7,6 +7,7 @@ local StaminaState=require(movement.StaminaState)
 local Headroom=require(movement.Headroom)
 local remote=movement.SprintRequest
 local crouchRemote=movement.CrouchRequest
+local Eligibility=require(script.Parent.Services.RoundEligibility)
 local states={}
 
 local function characterAdded(player,character)
@@ -70,6 +71,7 @@ remote.OnServerEvent:Connect(function(player,wanted)
  local record=states[player]
  if not record or record.character~=player.Character then return end
  -- Always accept stop requests, even during the start-request rate limit.
+ if wanted and not Eligibility.active(player) then return end
  if wanted then
   local now=os.clock()
   if now-record.lastRequest<0.08 or record.humanoid.Health<=0 then return end
@@ -82,6 +84,7 @@ crouchRemote.OnServerEvent:Connect(function(player,wanted)
  if typeof(wanted)~="boolean" then return end
  local record=states[player]
  if not record or record.character~=player.Character or record.humanoid.Health<=0 then return end
+ if wanted and not Eligibility.active(player) then return end
  local now=os.clock()
  if wanted and now-record.lastCrouchRequest<0.08 then return end
  record.lastCrouchRequest=now
@@ -91,11 +94,11 @@ crouchRemote.OnServerEvent:Connect(function(player,wanted)
 end)
 
 RunService.Heartbeat:Connect(function(dt)
- for _, record in states do
+ for player, record in states do
   local character=record.character
   local root=character:FindFirstChild("HumanoidRootPart")
   if not root or not character.Parent then continue end
-  local alive=record.humanoid.Health>0
+  local alive=record.humanoid.Health>0 and Eligibility.active(player)
   if not alive then record.requested=false; record.crouchRequested=false;record.crouched=false end
   if record.crouched and not record.crouchRequested and Headroom.canStand(character) then record.crouched=false end
   local velocity=root.AssemblyLinearVelocity

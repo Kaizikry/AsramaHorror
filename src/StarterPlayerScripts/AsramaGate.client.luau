@@ -43,6 +43,8 @@ notice.Visible=false;notice.Parent=gui
 local context=Instance.new("InputContext")
 context.Name="AsramaKeypadInput";context.Priority=2000;context.Sink=true;context.Enabled=false
 context.Parent=ReplicatedStorage
+local round=ReplicatedStorage:WaitForChild("AsramaRound")
+local sessionId=round:GetAttribute("RoundId")
 local digits=""
 local retryAt=0
 local noticeVersion=0
@@ -83,7 +85,7 @@ local function close(send)
  if GuiService.SelectedObject and GuiService.SelectedObject:IsDescendantOf(panel) then
   GuiService.SelectedObject=nil
  end
- if send then remote:FireServer("Close") end
+ if send then remote:FireServer("Close",nil,sessionId) end
 end
 local function input(value)
  if not panel.Visible or GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox() then return end
@@ -92,7 +94,7 @@ local function input(value)
  if value=="Enter" then
   if #digits~=4 then feedback.Text="Enter four digits.";return end
   if os.clock()<retryAt then feedback.Text="Wait briefly, then try again.";return end
-  remote:FireServer("Submit",digits)
+  remote:FireServer("Submit",digits,sessionId)
  elseif #digits<4 then
   digits..=value;render()
  end
@@ -124,8 +126,10 @@ end
 RunService:BindToRenderStep("AsramaKeypadPointer",Enum.RenderPriority.Camera.Value+1,function()
  if panel.Visible then UserInputService.MouseBehavior=Enum.MouseBehavior.Default;UserInputService.MouseIconEnabled=true end
 end)
-remote.OnClientEvent:Connect(function(kind,message)
+remote.OnClientEvent:Connect(function(kind,message,roundId)
+ if roundId~=round:GetAttribute("RoundId") then return end
  if kind=="Open" then
+  sessionId=roundId
   digits="";retryAt=0;render();feedback.Text=message
   previousMouseIcon=UserInputService.MouseIconEnabled
   panel.Visible=true;context.Enabled=true
@@ -140,6 +144,8 @@ remote.OnClientEvent:Connect(function(kind,message)
   task.delay(3,function() if noticeVersion==version then notice.Visible=false end end)
  end
 end)
+round:GetAttributeChangedSignal("RoundId"):Connect(function() close(false);notice.Visible=false end)
+round:GetAttributeChangedSignal("Phase"):Connect(function() if round:GetAttribute("Phase")~="Playing" then close(false) end end)
 player.CharacterRemoving:Connect(function() close(true) end)
 GuiService.MenuOpened:Connect(function() close(true) end)
 RunService.Heartbeat:Connect(function()

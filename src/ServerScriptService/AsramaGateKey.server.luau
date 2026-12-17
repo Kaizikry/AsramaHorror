@@ -1,1 +1,1 @@
-require(script.Parent.Services.GateKeyService).Init()
+-- Startup is owned by AsramaRound; retained as a disabled legacy entry point.

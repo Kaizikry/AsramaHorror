@@ -1,1 +1,1 @@
-require(script.Parent.Services.PrepCodeService).Init()
+-- Startup is owned by AsramaRound; retained as a disabled legacy entry point.

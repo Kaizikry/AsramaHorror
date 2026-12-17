@@ -2,6 +2,8 @@
 
 17 December 2026. Supersedes the implementation status in SESSION_HANDOFF_GATE_AND_MOVEMENT.md; keep the original greybox/design documents for continuity.
 
+Latest learner confirmation: **the gate opens and movement controls are back**. They requested individual escape, results and round restart in a new session. Continue from SESSION_HANDOFF_ESCAPE_AND_ROUNDS.md; the playtest instructions below are now the historical checkpoint.
+
 ## Saved state
 
 - Studio Asrama, place 80264638023595, universe 10777076477, saved version **34**. Not published. Left in Edit.

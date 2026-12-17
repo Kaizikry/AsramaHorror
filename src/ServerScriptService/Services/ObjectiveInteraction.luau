@@ -1,7 +1,8 @@
 local Players=game:GetService("Players")
+local Eligibility=require(script.Parent.RoundEligibility)
 local Interaction={}
 function Interaction.canUse(player,anchor,maxDistance)
- if player.Parent~=Players then return false end
+ if not Eligibility.active(player) then return false end
  local character=player.Character
  local humanoid=character and character:FindFirstChildOfClass("Humanoid")
  local root=character and character:FindFirstChild("HumanoidRootPart")
