@@ -185,4 +185,10 @@ The completed floor checkpoint supersedes the manual-insertion instructions abov
 - Saved to Roblox as version **29**, without publication. Verified no temporary inspection scripts/walls in Edit. Runtime source, build command, tests and documentation are recorded locally. No full place backup was created.
 - Next learner checkpoint: F5 and first verify the stamina bar plus Shift sprint. Then enter Bilik Prep, approach the noticeboard and press E (or tap Record for team). Confirm the journal's four digits exactly match the note, remain after leaving/returning and stay after respawn. A fresh Play clears the journal and creates another code (a random repeat is possible). Report if the movement HUD is still missing. Real two-client sharing, late joins/disconnects, real-phone comfort and full round integration remain untested. Follow with gate key application/keypad only after this checkpoint and the movement report are understood.
 
+### New-session continuation requested
+
+- Learner confirmed that the journal matches the note and stays recorded, then requested gate key application/keypad in a new session.
+- Learner repeated the unresolved movement failure and expanded it: sprint, stamina bar and crouch toggle are all gone. Treat this as an active bug to diagnose first, not as intentional test hiding or merely desktop touch-button visibility. Prior passing samples do not resolve this report.
+- Prepared SESSION_HANDOFF_GATE_AND_MOVEMENT.md with current source/state, version 29, debugging evidence/hypotheses, gate acceptance rules and test/tool caveats. No new Studio edits or gate implementation were done while handing off.
+
 This file records lesson progress. Roblox holds the saved place; build commands and gameplay scripts alone are not a complete backup of Studio geometry and experience settings.
