@@ -1,4 +1,5 @@
 local Players=game:GetService("Players")
+local Interaction=require(script.Parent.ObjectiveInteraction)
 local state=game:GetService("ReplicatedStorage"):WaitForChild("AsramaObjectives")
 local pickup=workspace:WaitForChild("GB_WardenKey")
 local anchor=pickup:WaitForChild("Interact")
@@ -27,19 +28,8 @@ function GateKey.TryCollect(player)
  local now=os.clock()
  if lastRequest[player] and now-lastRequest[player]<.2 then return false end
  lastRequest[player]=now
- local character=player.Character
- local humanoid=character and character:FindFirstChildOfClass("Humanoid")
- local root=character and character:FindFirstChild("HumanoidRootPart")
- local head=character and character:FindFirstChild("Head")
- if not humanoid or humanoid.Health<=0 or not root or not head or not character:IsDescendantOf(workspace) then return false end
- -- Fixed server limit includes one stud of latency tolerance over the visible prompt.
- local distance=(root.Position-anchor.Position).Magnitude
- if distance~=distance or distance>8 then return false end
- local params=RaycastParams.new()
- params.FilterType=Enum.RaycastFilterType.Exclude
- params.FilterDescendantsInstances={character}
- params.RespectCanCollide=true
- if workspace:Raycast(head.Position,anchor.Position-head.Position,params) then return false end
+ -- Fixed limit includes one stud of tolerance over the visible prompt.
+ if not Interaction.canUse(player,anchor,8) then return false end
  -- No yield between checking and claiming: simultaneous requests grant one shared pickup.
  show(true)
  return true
