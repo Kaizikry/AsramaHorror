@@ -22,6 +22,9 @@ local entry=Instance.new("TextLabel")
 entry.Name="Code";entry.Position=UDim2.fromOffset(0,23);entry.Size=UDim2.new(1,0,0,36)
 entry.BackgroundTransparency=1;entry.TextColor3=Color3.new(1,1,1)
 entry.Font=Enum.Font.SourceSansBold;entry.Parent=journal
+local gateStatus=status:Clone()
+gateStatus.Name="GateProgress";gateStatus.Position=UDim2.fromOffset(16,140)
+gateStatus.Size=UDim2.fromOffset(220,44);gateStatus.TextSize=17;gateStatus.Parent=gui
 local function refresh()
  local found=state:GetAttribute("HasGateKey")==true
  status.Text=found and "Gate key: shared with team" or "Gate key: find in Bilik Warden"
@@ -31,7 +34,13 @@ local function refresh()
  entry.Text=recorded and ("Gate code: "..code) or "Read the note in Bilik Prep"
  entry.TextSize=recorded and 24 or 17
  entry.TextColor3=recorded and Color3.fromRGB(170,235,185) or Color3.new(1,1,1)
+ local key=state:GetAttribute("GateKeyApplied")==true
+ local accepted=state:GetAttribute("GateCodeAccepted")==true
+ gateStatus.Text=state:GetAttribute("GateUnlocked") and "Gate unlocked for the team" or ("Gate lock: "..(key and "key applied" or "apply shared key").."\nKeypad: "..(accepted and "code accepted" or "enter code"))
 end
 state:GetAttributeChangedSignal("HasGateKey"):Connect(refresh)
 state:GetAttributeChangedSignal("JournalCode"):Connect(refresh)
+for _,attribute in {"GateKeyApplied","GateCodeAccepted","GateUnlocked"} do
+ state:GetAttributeChangedSignal(attribute):Connect(refresh)
+end
 refresh()

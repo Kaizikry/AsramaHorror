@@ -3,7 +3,7 @@ local ReplicatedStorage=game:GetService("ReplicatedStorage")
 local UserInputService=game:GetService("UserInputService")
 local GuiService=game:GetService("GuiService")
 local RunService=game:GetService("RunService")
-local AvatarAbilities=require("@rbx/AvatarAbilities")
+local AvatarAbilities
 local player=Players.LocalPlayer
 local movement=ReplicatedStorage:WaitForChild("AsramaMovement")
 local Config=require(movement.Config)
@@ -19,11 +19,14 @@ local standBinding
 local crouchTouchBinding
 local humanoid
 local cameraOffset=Vector3.zero
+local movementReady=false
+local loadingMessage="Movement loading..."
 
 local gui=Instance.new("ScreenGui")
 gui.Name="AsramaStamina"
 gui.ResetOnSpawn=false
 gui.DisplayOrder=5
+gui:SetAttribute("MovementStatus","WaitingForCharacter")
 gui.Parent=player:WaitForChild("PlayerGui")
 local bar=Instance.new("Frame")
 bar.Name="Bar"
@@ -51,6 +54,7 @@ amount.TextColor3=Color3.new(1,1,1)
 amount.Font=Enum.Font.SourceSansBold
 amount.TextSize=17
 amount.ZIndex=2
+amount.Text="MOVEMENT LOADING"
 amount.Parent=bar
 local hint=Instance.new("TextLabel")
 hint.Name="Hint"
@@ -79,6 +83,7 @@ crouchButton.Position=UDim2.new(1,-24,1,-74)
 crouchButton.Text="CROUCH"
 crouchButton.Parent=gui
 local function setControlHint()
+ if not movementReady then hint.Text=loadingMessage;return end
  local preferred=UserInputService.PreferredInput
  if preferred==Enum.PreferredInput.Touch then hint.Text="Tap Sprint / Crouch"
  elseif preferred==Enum.PreferredInput.Gamepad then hint.Text="L1: sprint / B: crouch"
@@ -112,6 +117,7 @@ touchBinding.Parent=toggle
 
 local setRequested
 setRequested=function(value)
+ if value and not movementReady then return end
  if value and (GuiService.MenuIsOpen or UserInputService:GetFocusedTextBox() or not character or character:GetAttribute("SprintExhausted")) then return end
  if value and crouchState and crouchState:GetAttribute("Active") and not Headroom.canStand(character) then
   hint.Text="Low ceiling - stay crouched"
@@ -142,6 +148,7 @@ end
 
 local function update()
  if not character then return end
+ if not movementReady then amount.Text="MOVEMENT LOADING";return end
  local stamina=character:GetAttribute("Stamina") or Config.MaxStamina
  local exhausted=character:GetAttribute("SprintExhausted")==true
  fill.Size=UDim2.fromScale(math.clamp(stamina/Config.MaxStamina,0,1),1)
@@ -160,6 +167,10 @@ local function bindCharacter(newCharacter)
  for _, connection in connections do connection:Disconnect() end
  table.clear(connections)
  character=newCharacter
+ movementReady=false
+ loadingMessage="Movement loading..."
+ setControlHint()
+ gui:SetAttribute("MovementStatus","WaitingForController")
  controller=nil
  crouchState=nil
  if standBinding then standBinding:Destroy();standBinding=nil end
@@ -170,17 +181,32 @@ local function bindCharacter(newCharacter)
   table.insert(connections,newCharacter:GetAttributeChangedSignal(attribute):Connect(update))
  end
  update()
- local newController=newCharacter:WaitForChild("ControllerManager",10)
+ task.delay(12,function()
+  if character==newCharacter and not movementReady then
+   loadingMessage="Movement unavailable - restart Play"
+   setControlHint()
+   gui:SetAttribute("MovementStatus","ControllerStartupStalled")
+   warn("Asrama movement: Roblox CCL startup has not completed; HUD remains available. Restart Play if it stays unavailable.")
+  end
+ end)
+ -- The engine package can stall loading. Never put it ahead of HUD/input setup.
+ local ok,library=pcall(function() return require("@rbx/AvatarAbilities") end)
+ if not ok then
+  if character==newCharacter then loadingMessage="Movement unavailable - restart Play";setControlHint();gui:SetAttribute("MovementStatus","LibraryError") end
+  warn("Asrama movement: "..tostring(library));return
+ end
+ AvatarAbilities=library
+ if player.Character~=newCharacter then return end
+ local newController=newCharacter:WaitForChild("ControllerManager")
  if player.Character~=newCharacter then return end
  controller=newController
  local crouch=AvatarAbilities.getAbilityConfigurationForCharacter(newCharacter,"Crouching")
- local deadline=os.clock()+10
- while not crouch and newCharacter.Parent and os.clock()<deadline do
+ while not crouch and newCharacter.Parent and player.Character==newCharacter do
   task.wait()
   crouch=AvatarAbilities.getAbilityConfigurationForCharacter(newCharacter,"Crouching")
  end
  if player.Character~=newCharacter or not crouch then return end
- crouchState=crouch:WaitForChild("SyncedState",10)
+ crouchState=crouch:WaitForChild("SyncedState")
  if not crouchState then return end
  local action
  -- shortcut: CCL calls public input slot 3 AbilityAction3; revisit if Roblox renames its slots.
@@ -207,6 +233,11 @@ local function bindCharacter(newCharacter)
   update()
  end
  table.insert(connections,crouchState:GetAttributeChangedSignal("Active"):Connect(stanceChanged))
+ while newCharacter:GetAttribute("MovementReady")~=true and player.Character==newCharacter and newCharacter.Parent do task.wait() end
+ if player.Character~=newCharacter then return end
+ movementReady=true
+ gui:SetAttribute("MovementStatus","Ready")
+ setControlHint()
  stanceChanged()
  update()
 end
@@ -234,7 +265,13 @@ RunService.RenderStepped:Connect(function(dt)
  local target=cameraOffset+Vector3.new(0,active and Config.CrouchCameraOffset or 0,0)
  humanoid.CameraOffset=humanoid.CameraOffset:Lerp(target,1-math.exp(-dt/Config.StanceCameraTransition))
 end)
-player.CharacterAdded:Connect(bindCharacter)
+player.CharacterAdded:Connect(function(newCharacter) task.spawn(bindCharacter,newCharacter) end)
 if player.Character then task.spawn(bindCharacter,player.Character) end
-
+task.delay(12,function()
+ if not character then
+  loadingMessage="Character unavailable - restart Play"
+  setControlHint();gui:SetAttribute("MovementStatus","CharacterStartupStalled")
+  warn("Asrama movement: Roblox has not spawned the character; restart Play if it stays unavailable.")
+ end
+end)
 

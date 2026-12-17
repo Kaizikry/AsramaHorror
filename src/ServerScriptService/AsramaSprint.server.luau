@@ -5,15 +5,18 @@ local movement=ReplicatedStorage:WaitForChild("AsramaMovement")
 local Config=require(movement.Config)
 local StaminaState=require(movement.StaminaState)
 local Headroom=require(movement.Headroom)
-local AvatarAbilities=require("@rbx/AvatarAbilities")
 local remote=movement.SprintRequest
 local crouchRemote=movement.CrouchRequest
 local states={}
 
 local function characterAdded(player,character)
- local deadline=os.clock()+10
+ character:SetAttribute("MovementReady",false)
+ -- Package loading must not block PlayerAdded/respawn/input listener registration.
+ local ok,AvatarAbilities=pcall(function() return require("@rbx/AvatarAbilities") end)
+ if not ok then warn("Asrama movement library failed: "..tostring(AvatarAbilities));return end
+ if player.Character~=character then return end
  local controller=character:FindFirstChildOfClass("ControllerManager")
- while not controller and character.Parent and os.clock()<deadline do
+ while not controller and character.Parent and player.Character==character do
   task.wait()
   controller=character:FindFirstChildOfClass("ControllerManager")
  end
@@ -22,14 +25,14 @@ local function characterAdded(player,character)
  local humanoid=character:FindFirstChildOfClass("Humanoid")
  if not humanoid then return end
  local manager=AvatarAbilities.waitForAbilityManager(character)
- while not manager and character.Parent and os.clock()<deadline do
+ while not manager and character.Parent and player.Character==character do
   task.wait()
   manager=AvatarAbilities.waitForAbilityManager(character)
  end
  if player.Character~=character then return end
  if not manager then warn("Asrama movement ability manager did not initialize");return end
  local crouch=AvatarAbilities.getAbilityConfigurationForCharacter(character,"Crouching")
- while not crouch and character.Parent and os.clock()<deadline do
+ while not crouch and character.Parent and player.Character==character do
   task.wait()
   crouch=AvatarAbilities.getAbilityConfigurationForCharacter(character,"Crouching")
  end
@@ -48,10 +51,11 @@ local function characterAdded(player,character)
  character:SetAttribute("SprintExhausted",false)
  character:SetAttribute("MoveSpeed",Config.WalkSpeed)
  character:SetAttribute("Crouching",false)
+ character:SetAttribute("MovementReady",true)
 end
 
 local function playerAdded(player)
- player.CharacterAdded:Connect(function(character) characterAdded(player,character) end)
+ player.CharacterAdded:Connect(function(character) task.spawn(characterAdded,player,character) end)
  player.CharacterRemoving:Connect(function(character)
   if states[player] and states[player].character==character then states[player]=nil end
  end)
@@ -111,5 +115,4 @@ RunService.Heartbeat:Connect(function(dt)
   end
  end
 end)
-
 

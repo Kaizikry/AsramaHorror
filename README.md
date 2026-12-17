@@ -2,11 +2,12 @@
 
 A Malaysian boarding-school stealth horror game being designed for solo through four players. Explore after lights out, avoid Warden Wan, and find a gate key and four-digit code to escape.
 
-**Status:** guided greybox development. The saved Studio test place contains the corridor loop, two-entrance objective rooms, Dorm 8, a gate approach, cover and four locker placeholders. First-person camera, stamina sprinting, crouching, an unlimited flashlight, a first night-lighting pass, shared gate-key pickup and a Prep code note/shared journal are implemented. Gate interactions, round loop, Wan, locker interactions and final art remain pending. An intermittent missing movement HUD report is not yet reproduced; a Roblox controller animation warning also needs investigation. The repository stores planning, progress, build commands and gameplay source; it is not a complete place backup.
+**Status:** guided greybox development, saved Studio version **34**. The map, first-person movement, flashlight, night lighting, shared key and code journal now include gate key application and a manual keypad. Either requirement order unlocks the gate for the team. Missing movement was reproduced as a stalled Roblox AvatarAbilities load before HUD creation; HUD startup is now independent and reports stalled loading. Roblox package/asset loading and the separate animation warning remain external limitations. Individual exits/results, round flow, Wan, locker interactions and final art remain pending. This repository is not a complete place backup.
 
 ## Start here
 
-- [Next session: movement failure and gate/keypad](SESSION_HANDOFF_GATE_AND_MOVEMENT.md): latest learner request, current implementation and priorities. Read this first when continuing.
+- [Current handoff: completed gate checkpoint](SESSION_HANDOFF_GATE_COMPLETE.md): implemented behavior, movement diagnosis, tests, limitations and next learner playtest. Read this first when continuing.
+- [Earlier gate/movement request](SESSION_HANDOFF_GATE_AND_MOVEMENT.md): historical starting context for this checkpoint.
 
 - [Current greybox progress](GREYBOX_PROGRESS.md): completed geometry, verified checks, saved place versions and the next learner checkpoint. Read this after the original handoff for current implementation status.
 
