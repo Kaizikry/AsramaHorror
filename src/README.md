@@ -16,6 +16,9 @@ These files are copies of the scripts installed in the Studio test place. This d
 | `ServerScriptService/Services/GateKeyService.luau` | `ServerScriptService.Services.GateKeyService` (ModuleScript) |
 | `ServerScriptService/AsramaGateKey.server.luau` | `ServerScriptService.AsramaGateKey` (Script) |
 | `StarterPlayerScripts/AsramaObjectives.client.luau` | `StarterPlayer.StarterPlayerScripts.AsramaObjectives` (LocalScript) |
+| `ServerScriptService/Services/ObjectiveInteraction.luau` | `ServerScriptService.Services.ObjectiveInteraction` (ModuleScript) |
+| `ServerScriptService/Services/PrepCodeService.luau` | `ServerScriptService.Services.PrepCodeService` (ModuleScript) |
+| `ServerScriptService/AsramaPrepCode.server.luau` | `ServerScriptService.AsramaPrepCode` (Script) |
 
 The folder `ReplicatedStorage.AsramaMovement` also contains the `SprintRequest` and `CrouchRequest` RemoteEvents.
 
@@ -50,3 +53,13 @@ E/gamepad X or a phone prompt tap takes the key for the whole server. The server
 `GateKeyService.Reset()` restores availability, visuals and shared status. Startup calls it; the future round controller must call it at the start of a new round. There is no round controller or gate-unlock interaction yet, and nothing persists across new servers. Capture/elimination rules will be connected when those systems exist.
 
 `tests/gate_key_pickup.spec.luau` is a developer integration check to run in the Play server. It temporarily moves the first player, checks distance/wall rejection, valid pickup, repeated requests and reset, then restores position. Native E and phone-preview click, replicated HUD state, respawn persistence and a fresh Play reset were checked separately. Two-client/late-join/disconnect playtests and real phone comfort remain pending.
+
+The Prep note is created by the one-time Edit command `studio/add_prep_code_note.luau`, which also creates `ServerStorage.AsramaRoundState` with server-only `GateCode` and initializes `ReplicatedStorage.AsramaObjectives.JournalCode` to the empty string. Install its service and startup Script after the key milestone. Runtime startup generates a zero-padded four-digit string, displays it on the maintenance note and leaves the journal undiscovered. The default Edit note displays dashes until Play starts.
+
+E/gamepad X/native touch prompt records the note for everyone. The paper stays on the board, its footer acknowledges recording, and the prompt disables. The compact, always-visible shared journal sits beneath the key status and does not pause movement or alter the camera. The panels are 220 pixels wide to clear a central prompt on the small landscape-phone preview. Both objectives use ObjectiveInteraction for living-character, distance and collidable line-of-sight checks; each service retains its own rate limit and one-time claim.
+
+PrepCodeService.GetCode reads the server-only instance attribute, rather than a mutable local module variable. This keeps real prompt callbacks, developer resets and future round/keypad callers consistent even when they use different Luau execution contexts. PrepCodeService.Reset generates the next attempt's code, updates the paper and clears only JournalCode. It does not reset key access. The future round controller must call both objective Reset methods at the start of a round; no round controller exists yet.
+
+The journal reads current replicated state on startup, then listens for changes. Recording survives character respawn and is independent of the finder. No extra objective RemoteEvents, backpack inventory, modal journal controls or gate/keypad behavior were added. Tests: `tests/prep_code_journal.spec.luau` covers note/journal agreement, leading zeros, distance/obstruction rejection, repeated requests, both objective orders and independent reset. `tests/movement_hud.client.spec.luau` checks visible, in-bounds stamina UI and enabled sprint input during Play. Native keyboard and simulated phone prompt interactions were checked separately against server truth and paper text.
+
+The reported disappearance of the full movement HUD has not been reproduced. Current fresh Play checks show the bar and Shift sprint at 24 studs/second with stamina drain, and the phone preview shows Sprint/Crouch. Touch buttons intentionally hide for keyboard/gamepad; the bar should remain. AsramaSprint source was unchanged by the key and journal milestones. Some fresh runs emit the platform AvatarAbilities warning "Locomotion AnimationGraph did not initialize its required parameters"; it did not prevent the tested HUD/sprint but can leave graph-driven poses unavailable. Do not claim this warning or the reported missing HUD is fixed. Investigate if it recurs before validating movement/animation broadly.
