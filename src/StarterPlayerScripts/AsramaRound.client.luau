@@ -53,7 +53,7 @@ RunService:BindToRenderStep("AsramaRoundView",Enum.RenderPriority.Camera.Value+3
  local own=member(player)
  local status=own and own:GetAttribute("Status") or "Spectating"
  local results=phase=="Results"
- panel.Visible=results or (inactive and status~="Escaped" and status~="Eliminated" and status~="Spectating")
+ panel.Visible=results or (inactive and status~="Escaped" and status~="Eliminated" and status~="Spectating" and status~="Disconnected")
  restart.Visible=results
  watching.Visible=inactive and not panel.Visible
  if inactive and not wasInactive then savedIcon=UIS.MouseIconEnabled end
@@ -68,7 +68,8 @@ RunService:BindToRenderStep("AsramaRoundView",Enum.RenderPriority.Camera.Value+3
    local head=target.Character.Head
    camera.CFrame=CFrame.lookAt(head.Position+Vector3.new(0,4,8),head.Position)
   else camera.CFrame=CFrame.lookAt(Vector3.new(76,14,106),Vector3.new(76,4,87)) end
-  watching.Text=status.." — watching "..(target and target.DisplayName or "the gate").."\nWaiting for the remaining players."
+  local returning=status=="Disconnected"
+  watching.Text=(returning and "Rejoined" or status).." — watching "..(target and target.DisplayName or "the gate")..(returning and "\nYou can play next round." or "\nWaiting for the remaining players.")
   UIS.MouseBehavior=Enum.MouseBehavior.Default;UIS.MouseIconEnabled=true
  elseif wasInactive and camera then
   camera.CameraType=Enum.CameraType.Custom
