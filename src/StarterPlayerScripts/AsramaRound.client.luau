@@ -85,9 +85,13 @@ RunService:BindToRenderStep("AsramaRoundView",Enum.RenderPriority.Camera.Value+3
  if panel.Visible then
   shownId=round:GetAttribute("RoundId")
   local lines={results and ((round:GetAttribute("TeamSuccess") and "TEAM ESCAPE" or "NO ESCAPES").." — "..(round:GetAttribute("EscapedCount") or 0).." escaped") or "Preparing the round…"}
+  local maximum=round:GetAttribute("MaxCatches") or 3
+  if not results and status=="Recovering" and own:GetAttribute("RecoveryReason")=="Capture" then
+   lines={"WARNING LETTER "..(own:GetAttribute("Catches") or 0).." / "..maximum,"Wan caught you.","Returning to Dorm 8…",own:GetAttribute("RecoveryError") or "Your team keeps its key and code."}
+  end
   if results then
    table.insert(lines,"Your result: "..status.."  •  "..math.floor(round:GetAttribute("Elapsed") or 0).."s")
-   for _,r in round.Members:GetChildren() do table.insert(lines,r:GetAttribute("PlayerName")..": "..r:GetAttribute("Status")) end
+   for _,r in round.Members:GetChildren() do table.insert(lines,r:GetAttribute("PlayerName")..": "..r:GetAttribute("Status").." ("..(r:GetAttribute("Catches") or 0).."/"..maximum.." warnings)") end
   end
   text.Text=table.concat(lines,"\n")
   if results and UIS.PreferredInput==Enum.PreferredInput.Gamepad and GuiService.SelectedObject==nil then GuiService.SelectedObject=restart end

@@ -5,6 +5,7 @@ local truth=game:GetService("ServerStorage"):WaitForChild("AsramaRoundState")
 local objectives=game:GetService("ReplicatedStorage"):WaitForChild("AsramaObjectives")
 local Gate=require(script.Parent.GateService)
 local Eligibility=require(script.Parent.RoundEligibility)
+local CaptureConfig=require(script.Parent.CaptureConfig)
 local Round={}
 local connected=false
 
@@ -34,6 +35,9 @@ function Round.Transition(player,status,roundId)
  if status~="Recovering" and status~="Active" and status~="Eliminated" and status~="Escaped" then return false end
  Gate.Release(player)
  record:SetAttribute("Status",status)
+ if status=="Escaped" or status=="Eliminated" then
+  record:SetAttribute("RecoveryReason",nil);record:SetAttribute("RecoveryUntil",0)
+ end
  record:SetAttribute("PreviousPosition",nil)
  local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
  if root then root.Anchored=status~="Active" end
@@ -67,6 +71,10 @@ local function recordFor(player,status)
  record:SetAttribute("PlayerName",player.DisplayName)
  record:SetAttribute("RoundId",round:GetAttribute("RoundId"))
  record:SetAttribute("Status",status)
+ record:SetAttribute("Catches",0)
+ record:SetAttribute("ProtectedUntil",0)
+ record:SetAttribute("RecoveryUntil",0)
+ record:SetAttribute("RecoveryGeneration",0)
  record.Parent=round.Members
  return record
 end
@@ -78,6 +86,22 @@ local function prepareCharacter(player,character)
  local human=character:WaitForChild("Humanoid",20)
  if not root or not human or player.Character~=character or player.Parent~=Players or id~=round:GetAttribute("RoundId") then return end
  if not record or not pending(record) then root.Anchored=true;return end
+ if record:GetAttribute("RecoveryReason")=="Capture" then
+  root.Anchored=true
+  while workspace:GetServerTimeNow()<(record:GetAttribute("RecoveryUntil") or 0) do
+   task.wait(.1)
+   if player.Character~=character or player.Parent~=Players or id~=round:GetAttribute("RoundId") or Eligibility.record(player)~=record or not pending(record) then return end
+  end
+  character:PivotTo(workspace.SpawnLocation.CFrame*CFrame.new((player.UserId%3-1)*2,4,0))
+  local loadingSince=workspace:GetServerTimeNow()
+  while character:GetAttribute("MovementReady")~=true do
+   task.wait(.1)
+   if player.Character~=character or player.Parent~=Players or id~=round:GetAttribute("RoundId") or Eligibility.record(player)~=record or not pending(record) then return end
+   if workspace:GetServerTimeNow()-loadingSince>12 then record:SetAttribute("RecoveryError","Movement is still loading. Reset Character or restart Play if it stays unavailable.") end
+  end
+  record:SetAttribute("ProtectedUntil",workspace:GetServerTimeNow()+CaptureConfig.ProtectionSeconds)
+  record:SetAttribute("RecoveryReason",nil);record:SetAttribute("RecoveryUntil",0);record:SetAttribute("RecoveryError",nil)
+ end
  character:PivotTo(workspace.SpawnLocation.CFrame*CFrame.new((player.UserId%3-1)*2,4,0))
  root.AssemblyLinearVelocity=Vector3.zero
  root.AssemblyAngularVelocity=Vector3.zero
@@ -131,6 +155,7 @@ end
 function Round.Init()
  if connected then return end
  connected=true
+ round:SetAttribute("MaxCatches",CaptureConfig.MaxCatches)
  -- Only this startup owns initialization and full-attempt resets.
  require(script.Parent.GateKeyService).Init()
  require(script.Parent.PrepCodeService).Init()

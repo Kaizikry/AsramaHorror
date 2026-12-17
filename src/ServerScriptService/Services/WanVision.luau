@@ -4,6 +4,8 @@ local Config=require(script.Parent.WanConfig)
 local Vision={}
 function Vision.canSee(player)
  if not Eligibility.active(player) then return false end
+ local record=Eligibility.record(player)
+ if (record:GetAttribute("ProtectedUntil") or 0)>workspace:GetServerTimeNow() then return false end
  local wan=workspace:FindFirstChild("GB_Wan")
  local character=player.Character
  local root=character and character:FindFirstChild("HumanoidRootPart")

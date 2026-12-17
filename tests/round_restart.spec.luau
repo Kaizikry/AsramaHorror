@@ -19,6 +19,7 @@ local deadline=os.clock()+30
 local r=round.Members:FindFirstChild(tostring(p.UserId))
 while r:GetAttribute("Status")~="Active" and os.clock()<deadline do task.wait(.1) end
 assert(r:GetAttribute("Status")=="Active","Character did not return")
+assert(r:GetAttribute("Catches")==0 and r:GetAttribute("ProtectedUntil")==0,"Personal capture state resets")
 local root=p.Character.HumanoidRootPart
 assert(not root.Anchored and (root.Position-workspace.SpawnLocation.Position).Magnitude<12)
 return "PASS: one restart, stale rejection, full objectives/code reset and fresh Dorm 8 character"

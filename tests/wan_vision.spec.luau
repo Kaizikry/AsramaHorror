@@ -7,6 +7,8 @@ local c=assert(p.Character);local saved=c:GetPivot()
 local wan=workspace.GB_Wan
 local r=game.ReplicatedStorage.AsramaRound.Members[tostring(p.UserId)]
 assert(r:GetAttribute("Status")=="Active")
+local protection=r:GetAttribute("ProtectedUntil") or 0
+r:SetAttribute("ProtectedUntil",0)
 local function look(position,at) wan:PivotTo(CFrame.lookAt(position,at)) end
 local function position(value) c:PivotTo(CFrame.new(value)) end
 local wall
@@ -29,6 +31,7 @@ local ok,err=pcall(function()
 end)
 if wall then wall:Destroy() end
 r:SetAttribute("Status","Active");c:PivotTo(saved);c.HumanoidRootPart.Anchored=false
+r:SetAttribute("ProtectedUntil",protection)
 Wan.Reset()
 assert(ok,err)
 return "PASS: forward cone, range, solid/noncolliding cover, inactive states and flashlight-independent vision"

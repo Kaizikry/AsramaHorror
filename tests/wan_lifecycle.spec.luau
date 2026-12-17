@@ -6,6 +6,9 @@ local Vision=require(Services.WanVision)
 local wan=workspace.GB_Wan
 local state=game.ServerStorage.AsramaWanState
 local wasAnchored=p.Character.HumanoidRootPart.Anchored
+local member=game.ReplicatedStorage.AsramaRound.Members[tostring(p.UserId)]
+local protection=member:GetAttribute("ProtectedUntil") or 0
+member:SetAttribute("ProtectedUntil",0)
 p.Character.HumanoidRootPart.Anchored=true
 local function move(position)
  p.Character:PivotTo(CFrame.new(position));p.Character.HumanoidRootPart.AssemblyLinearVelocity=Vector3.zero
@@ -22,9 +25,6 @@ local ok,err=pcall(function()
  assert(wan:GetAttribute("State")~="Chase","No instant fresh chase")
  waitFor(function() return wan:GetAttribute("State")=="Chase" end,4,"Visible player was not acquired")
  assert(wan:GetAttribute("TargetUserId")==p.UserId)
- waitFor(function()return p:GetAttribute("WanClose")==true end,4,"Wan did not approach")
- assert(p.Character.Humanoid.Health>0,"No capture penalty in this checkpoint")
- assert((state.Sight[tostring(p.UserId)]:GetAttribute("ClosePasses") or 0)>=1,"Close encounter logged")
  move(Vector3.new(-19,4,26));assert(not Vision.canSee(p),"Fixture must be hidden")
  waitFor(function()return wan:GetAttribute("State")~="Chase"end,1,"Chase did not lose sight")
  local last=state:GetAttribute("LastSeen")
@@ -50,5 +50,6 @@ local ok,err=pcall(function()
 end)
 move(Vector3.new(0,4,-34));Wan.Reset()
 p.Character.HumanoidRootPart.Anchored=wasAnchored
+member:SetAttribute("ProtectedUntil",protection)
 assert(ok,err)
-return "PASS: warning, pursuit, close log, loss of sight, frozen last seen, search, immediate reacquisition and patrol return"
+return "PASS: warning, pursuit, loss of sight, frozen last seen, search, immediate reacquisition and patrol return"

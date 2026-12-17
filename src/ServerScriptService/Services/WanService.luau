@@ -8,6 +8,8 @@ local route=workspace:WaitForChild("GB_WanPatrol")
 local Config=require(script.Parent.WanConfig)
 local Vision=require(script.Parent.WanVision)
 local Eligibility=require(script.Parent.RoundEligibility)
+local Capture=require(script.Parent.CaptureService)
+local CaptureConfig=require(script.Parent.CaptureConfig)
 local Wan={}
 local connected=false
 local searchOffsets={Vector3.new(5,0,0),Vector3.new(0,0,5),Vector3.new(-5,0,0),Vector3.new(0,0,-5)}
@@ -152,13 +154,16 @@ function Wan.StepSight(dt)
   if wan:GetAttribute("State")~="Chase" then mode("Chase") end
   local position=target.Character.HumanoidRootPart.Position
   state:SetAttribute("LastSeen",position)
-  if (position-wan.PrimaryPart.Position).Magnitude<=Config.CloseDistance then
+  if (position-wan.PrimaryPart.Position).Magnitude<=CaptureConfig.CatchDistance then
    target:SetAttribute("WanClose",true)
-   local record=sightRecord(target)
-   if time-(record:GetAttribute("LastContactAt") or 0)>=Config.ContactLogInterval then
-    record:SetAttribute("LastContactAt",time)
-    record:SetAttribute("ClosePasses",(record:GetAttribute("ClosePasses") or 0)+1)
-    print("Wan close encounter: "..target.Name.." (capture milestone pending)")
+   if Capture.TryCapture(target,round:GetAttribute("RoundId")) then
+    wan:SetAttribute("TargetUserId",0)
+    target:SetAttribute("WanChased",false);target:SetAttribute("WanSpotting",0);target:SetAttribute("WanClose",false)
+    local record=state.Sight:FindFirstChild(tostring(target.UserId))
+    if record then record:SetAttribute("Progress",0);record:SetAttribute("SpottedAt",nil) end
+    state:SetAttribute("LastSeen",nil);state:SetAttribute("SearchOrigin",nil);state:SetAttribute("SearchUntil",0)
+    if round:GetAttribute("Phase")=="Playing" then state:SetAttribute("PatrolIndex",1);mode("Patrol") end
+    return
    end
   end
  elseif candidate then
