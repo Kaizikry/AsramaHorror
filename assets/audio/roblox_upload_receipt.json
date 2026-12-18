@@ -1,0 +1,184 @@
+{
+  "date": "2026-12-18",
+  "ownerUserId": "7402304826",
+  "expectedPriceRobux": 0,
+  "operations": {
+    "spotting": {
+      "path": "operations/3d3ddfd1-71a8-4965-8e2b-76494ddf9ebf",
+      "operationId": "3d3ddfd1-71a8-4965-8e2b-76494ddf9ebf",
+      "done": true,
+      "response": {
+        "path": "assets/119792490372570",
+        "revisionId": "1",
+        "revisionCreateTime": "2026-12-18T02:40:35.961Z",
+        "assetId": "119792490372570",
+        "displayName": "Asrama Wan Spotting",
+        "description": "Original generated Malay spotting line for the private Asrama prototype.",
+        "assetType": "Audio",
+        "creationContext": {
+          "creator": {
+            "userId": "7402304826"
+          }
+        },
+        "moderationResult": {
+          "moderationState": "Reviewing"
+        },
+        "state": "Active",
+        "isPublished": true
+      }
+    },
+    "search": {
+      "path": "operations/59a97e0f-0928-429f-9b9d-9867f355bbf8",
+      "operationId": "59a97e0f-0928-429f-9b9d-9867f355bbf8",
+      "done": true,
+      "response": {
+        "path": "assets/82316187943124",
+        "revisionId": "1",
+        "revisionCreateTime": "2026-12-18T02:40:49.645Z",
+        "assetId": "82316187943124",
+        "displayName": "Asrama Wan Search",
+        "description": "Original generated audio cue for the private Asrama prototype.",
+        "assetType": "Audio",
+        "creationContext": {
+          "creator": {
+            "userId": "7402304826"
+          }
+        },
+        "moderationResult": {
+          "moderationState": "Reviewing"
+        },
+        "state": "Active",
+        "isPublished": true
+      }
+    },
+    "patrol": {
+      "path": "operations/9a40a11d-d359-47f4-bb82-f001930ab287",
+      "operationId": "9a40a11d-d359-47f4-bb82-f001930ab287",
+      "done": true,
+      "response": {
+        "path": "assets/97254359934282",
+        "revisionId": "1",
+        "revisionCreateTime": "2026-12-18T02:40:54.283Z",
+        "assetId": "97254359934282",
+        "displayName": "Asrama Wan Patrol",
+        "description": "Original generated audio cue for the private Asrama prototype.",
+        "assetType": "Audio",
+        "creationContext": {
+          "creator": {
+            "userId": "7402304826"
+          }
+        },
+        "moderationResult": {
+          "moderationState": "Reviewing"
+        },
+        "state": "Active",
+        "isPublished": true
+      }
+    },
+    "footstep": {
+      "path": "operations/cbca9e8c-b5f9-46ed-bc30-7f4e874d4864",
+      "operationId": "cbca9e8c-b5f9-46ed-bc30-7f4e874d4864",
+      "done": true,
+      "response": {
+        "path": "assets/106003665800086",
+        "revisionId": "1",
+        "revisionCreateTime": "2026-12-18T02:40:58.073Z",
+        "assetId": "106003665800086",
+        "displayName": "Asrama Wan Selipar Step",
+        "description": "Original generated audio cue for the private Asrama prototype.",
+        "assetType": "Audio",
+        "creationContext": {
+          "creator": {
+            "userId": "7402304826"
+          }
+        },
+        "moderationResult": {
+          "moderationState": "Reviewing"
+        },
+        "state": "Active",
+        "isPublished": true
+      }
+    }
+  },
+  "metadataVerification": {
+    "date": "2026-12-18",
+    "assets": {
+      "spotting": {
+        "path": "assets/119792490372570",
+        "revisionId": "1",
+        "revisionCreateTime": "2026-12-18T02:40:35.961Z",
+        "assetId": "119792490372570",
+        "displayName": "Asrama Wan Spotting",
+        "description": "Original generated Malay spotting line for the private Asrama prototype.",
+        "assetType": "Audio",
+        "creationContext": {
+          "creator": {
+            "userId": "7402304826"
+          }
+        },
+        "moderationResult": {
+          "moderationState": "Approved"
+        },
+        "state": "Active",
+        "isPublished": true
+      },
+      "search": {
+        "path": "assets/82316187943124",
+        "revisionId": "1",
+        "revisionCreateTime": "2026-12-18T02:40:49.645Z",
+        "assetId": "82316187943124",
+        "displayName": "Asrama Wan Search",
+        "description": "Original generated audio cue for the private Asrama prototype.",
+        "assetType": "Audio",
+        "creationContext": {
+          "creator": {
+            "userId": "7402304826"
+          }
+        },
+        "moderationResult": {
+          "moderationState": "Approved"
+        },
+        "state": "Active",
+        "isPublished": true
+      },
+      "patrol": {
+        "path": "assets/97254359934282",
+        "revisionId": "1",
+        "revisionCreateTime": "2026-12-18T02:40:54.283Z",
+        "assetId": "97254359934282",
+        "displayName": "Asrama Wan Patrol",
+        "description": "Original generated audio cue for the private Asrama prototype.",
+        "assetType": "Audio",
+        "creationContext": {
+          "creator": {
+            "userId": "7402304826"
+          }
+        },
+        "moderationResult": {
+          "moderationState": "Approved"
+        },
+        "state": "Active",
+        "isPublished": true
+      },
+      "footstep": {
+        "path": "assets/106003665800086",
+        "revisionId": "1",
+        "revisionCreateTime": "2026-12-18T02:40:58.073Z",
+        "assetId": "106003665800086",
+        "displayName": "Asrama Wan Selipar Step",
+        "description": "Original generated audio cue for the private Asrama prototype.",
+        "assetType": "Audio",
+        "creationContext": {
+          "creator": {
+            "userId": "7402304826"
+          }
+        },
+        "moderationResult": {
+          "moderationState": "Approved"
+        },
+        "state": "Active",
+        "isPublished": true
+      }
+    }
+  }
+}

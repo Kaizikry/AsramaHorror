@@ -1,0 +1,99 @@
+{
+  "generatedOn": "2026-12-18",
+  "flowId": "LTpj6yepAZV3L1SeIheF",
+  "voiceId": "TXfZrONKsgH1CoxNoMuO",
+  "voiceName": "Ahmad Yusuf",
+  "language": "Malay (ms)",
+  "clips": [
+    {
+      "key": "spotting",
+      "file": "wan_spotting.mp3",
+      "generationId": "qHrn9e51W8qroOxWcXXG",
+      "model": "eleven_v4",
+      "prompt": "[curious] Siapa tu?",
+      "durationSeconds": 1.2,
+      "robloxAssetId": "119792490372570",
+      "robloxOperationId": "3d3ddfd1-71a8-4965-8e2b-76494ddf9ebf",
+      "moderationState": "Approved"
+    },
+    {
+      "key": "search",
+      "file": "wan_search.mp3",
+      "generationId": "hM65UlvU1ALLOxWNNWuo",
+      "model": "eleven_v4",
+      "prompt": "[suspicious] Mana pergi tadi?",
+      "durationSeconds": 1.76,
+      "robloxAssetId": "82316187943124",
+      "robloxOperationId": "59a97e0f-0928-429f-9b9d-9867f355bbf8",
+      "moderationState": "Approved"
+    },
+    {
+      "key": "patrol",
+      "file": "wan_patrol.mp3",
+      "generationId": "JpkRtRJ2sRo9sJrNqPd5",
+      "model": "eleven_v4",
+      "prompt": "[softly] Sunyi betul malam ni.",
+      "durationSeconds": 2.16,
+      "robloxAssetId": "97254359934282",
+      "robloxOperationId": "9a40a11d-d359-47f4-bb82-f001930ab287",
+      "moderationState": "Approved"
+    },
+    {
+      "key": "footstep",
+      "file": "wan_selipar.mp3",
+      "generationId": "TDMMUXvVNvDVjw4rWQHs",
+      "model": "eleven_text_to_sound_v2",
+      "prompt": "One isolated rubber flip-flop sandal footstep: a dry sole slap and very short soft scuff on smooth terrazzo tile, close clean mono foley. Single step only, fast attack, brief natural decay and quiet tail. No speech, music, room noise, other footsteps or heavy bass.",
+      "durationSeconds": 1,
+      "robloxAssetId": "106003665800086",
+      "robloxOperationId": "cbca9e8c-b5f9-46ed-bc30-7f4e874d4864",
+      "moderationState": "Approved"
+    }
+  ],
+  "stock": [
+    {
+      "key": "whistle",
+      "id": "9118114334",
+      "creator": "ProSoundEffects",
+      "title": "Referee Whistle Interior Gymnasium 1 (SFX)",
+      "source": "Roblox Creator Store — free result, inserted successfully",
+      "url": "https://create.roblox.com/store/asset/9118114334"
+    },
+    {
+      "key": "crickets",
+      "id": "9117114470",
+      "creator": "ProSoundEffects",
+      "title": "Night Jungle 8 (SFX)",
+      "source": "Roblox Creator Store — free result, inserted successfully",
+      "url": "https://create.roblox.com/store/asset/9117114470"
+    },
+    {
+      "key": "hum",
+      "id": "9112823811",
+      "creator": "ProSoundEffects",
+      "title": "Light Bulb Buzz 1 (SFX)",
+      "source": "Roblox Creator Store — free result, inserted successfully",
+      "url": "https://create.roblox.com/store/asset/9112823811"
+    },
+    {
+      "key": "locker",
+      "id": "9116742347",
+      "creator": "ProSoundEffects",
+      "title": "Metal Locker Door 1 (SFX)",
+      "source": "Roblox Creator Store — free result, inserted successfully",
+      "url": "https://create.roblox.com/store/asset/9116742347"
+    }
+  ],
+  "uploadStatus": "All four uploaded, Approved, configured and verified IsReady with decoded signals in Studio Play on 2026-12-18.",
+  "verification": {
+    "distinctAssetsReady": 8,
+    "runtimeSources": 13,
+    "signalPeaks": {
+      "spotting": 0.2889648973941803,
+      "search": 0.12492085993289948,
+      "patrol": 0.06180635839700699,
+      "footstep": 0.2542785704135895
+    },
+    "subjectiveListening": "Learner confirmed: The audio playtest passes. Accepted on the creator's tested setup; other devices/listeners and multiplayer audio unverified."
+  }
+}
