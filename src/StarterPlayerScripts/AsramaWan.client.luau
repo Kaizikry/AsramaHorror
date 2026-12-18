@@ -22,7 +22,7 @@ local bar=Instance.new("Frame");bar.Name="Progress";bar.BorderSizePixel=0;bar.Ba
 bar.Position=UDim2.new(0,0,1,-4);bar.Size=UDim2.new(0,0,0,4);bar.Parent=warning
 update=function()
  local member=round.Members:FindFirstChild(tostring(player.UserId))
- local active=round:GetAttribute("Phase")=="Playing" and member and member:GetAttribute("Status")=="Active"
+ local active=round:GetAttribute("Phase")=="Playing" and member and member:GetAttribute("Status")=="Active" and not member:GetAttribute("LockerId")
  local progress=player:GetAttribute("WanSpotting") or 0
  local chased=player:GetAttribute("WanChased")==true
  local count=member and member:GetAttribute("Catches") or 0
@@ -41,7 +41,7 @@ for _,attribute in {"WanSpotting","WanChased","WanClose"} do player:GetAttribute
 round:GetAttributeChangedSignal("Phase"):Connect(update)
 round:GetAttributeChangedSignal("RoundId"):Connect(update)
 local function watch(member)
- for _,name in {"Status","Catches","ProtectedUntil"} do member:GetAttributeChangedSignal(name):Connect(update) end
+ for _,name in {"Status","Catches","ProtectedUntil","LockerId"} do member:GetAttributeChangedSignal(name):Connect(update) end
  update()
 end
 round.Members.ChildAdded:Connect(watch)

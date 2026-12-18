@@ -4,11 +4,12 @@ local Config=require(script.Parent.CaptureConfig)
 local Round=require(script.Parent.RoundService)
 local Eligibility=require(script.Parent.RoundEligibility)
 local Vision=require(script.Parent.WanVision)
+local Locker=require(script.Parent.LockerService)
 local Capture={}
 
 -- Server-only entry point. No client remote can award a capture or choose its victim.
-function Capture.TryCapture(player,roundId)
- if roundId~=round:GetAttribute("RoundId") or not Eligibility.active(player) then return false end
+local function capture(player,roundId,locker)
+ if roundId~=round:GetAttribute("RoundId") or not Eligibility.participating(player) then return false end
  local record=Eligibility.record(player)
  local time=workspace:GetServerTimeNow()
  if (record:GetAttribute("ProtectedUntil") or 0)>time then return false end
@@ -17,9 +18,16 @@ function Capture.TryCapture(player,roundId)
  local wan=workspace:FindFirstChild("GB_Wan")
  local character=player.Character
  local root=character and character:FindFirstChild("HumanoidRootPart")
- if not wan or not root or wan:GetAttribute("State")~="Chase" or wan:GetAttribute("TargetUserId")~=player.UserId then return false end
- local distance=(wan.PrimaryPart.Position-root.Position).Magnitude
- if distance~=distance or distance>Config.CatchDistance or not Vision.canSee(player) then return false end
+ local human=character and character:FindFirstChildOfClass("Humanoid")
+ if not wan or not root or not human or human.Health<=0 then return false end
+ if locker then
+  if not Locker.Catchable(player,locker) then return false end
+  Locker.Release(player,true)
+ else
+  if not Eligibility.active(player) or wan:GetAttribute("State")~="Chase" or wan:GetAttribute("TargetUserId")~=player.UserId then return false end
+  local distance=(wan.PrimaryPart.Position-root.Position).Magnitude
+  if distance~=distance or distance>Config.CatchDistance or not Vision.canSee(player) then return false end
+ end
  -- Claim synchronously before scheduling any work: duplicate contacts see Recovering/Eliminated.
  count+=1
  local generation=(record:GetAttribute("RecoveryGeneration") or 0)+1
@@ -50,5 +58,11 @@ function Capture.TryCapture(player,roundId)
   end
  end)
  return true
+end
+function Capture.TryCapture(player,roundId) return capture(player,roundId,nil) end
+-- Only a witnessed, reached, still-matching locker entry can bypass normal body sight.
+function Capture.TryCaptureLocker(player,locker,roundId)
+ if typeof(locker)~="Instance" then return false end
+ return capture(player,roundId,locker)
 end
 return Capture

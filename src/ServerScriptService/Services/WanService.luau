@@ -10,6 +10,7 @@ local Vision=require(script.Parent.WanVision)
 local Eligibility=require(script.Parent.RoundEligibility)
 local Capture=require(script.Parent.CaptureService)
 local CaptureConfig=require(script.Parent.CaptureConfig)
+local Locker=require(script.Parent.LockerService)
 local Wan={}
 local connected=false
 local searchOffsets={Vector3.new(5,0,0),Vector3.new(0,0,5),Vector3.new(-5,0,0),Vector3.new(0,0,-5)}
@@ -52,6 +53,7 @@ function Wan.Reset()
  state:SetAttribute("ResumeState","Patrol")
  state:SetAttribute("SearchUntil",0);state:SetAttribute("LastPlanAt",0)
  state:SetAttribute("LastPathStatus","")
+ state:SetAttribute("CheckedLocker",nil)
 end
 
 -- Computations may yield; every result is guarded by attempt and path generation.
@@ -173,6 +175,30 @@ function Wan.StepSight(dt)
  end
  local current=wan:GetAttribute("State")
  for _,p in Players:GetPlayers() do p:SetAttribute("WanChased",current=="Chase" and p.UserId==wan:GetAttribute("TargetUserId")) end
+ -- Remember an observed entry, never poll a hidden body's position or inspect random lockers.
+ if not visibleTarget and not candidate and not noticing then
+  local locker=Locker.NextWitness()
+  if locker then
+   mode("CheckLocker")
+   if state:GetAttribute("CheckedLocker")~=locker.Name then
+    invalidate();state:SetAttribute("CheckedLocker",locker.Name);state:SetAttribute("ModeStartedAt",time)
+   end
+   local goal=locker:GetAttribute("ExitCFrame").Position
+   if Locker.AtCheck(locker) then
+    local occupant=Players:GetPlayerByUserId(locker:GetAttribute("Occupant") or 0)
+    local caught=occupant and Capture.TryCaptureLocker(occupant,locker,round:GetAttribute("RoundId"))
+    Locker.ClearWitness(locker);state:SetAttribute("CheckedLocker",nil)
+    wan:SetAttribute("TargetUserId",0)
+    if caught then
+     state:SetAttribute("LastSeen",nil);state:SetAttribute("PatrolIndex",1);mode("Patrol")
+    else state:SetAttribute("LastSeen",goal);beginSearch() end
+   elseif time-(state:GetAttribute("ModeStartedAt") or time)>Config.InvestigateSeconds then
+    Locker.ClearWitness(locker);state:SetAttribute("CheckedLocker",nil)
+    state:SetAttribute("LastSeen",goal);beginSearch()
+   else travel(goal) end
+   return
+  elseif current=="CheckLocker" then state:SetAttribute("CheckedLocker",nil);beginSearch();return end
+ end
  if current=="Patrol" then
   local index=state:GetAttribute("PatrolIndex") or 1
   local point=route:FindFirstChild(tostring(index))

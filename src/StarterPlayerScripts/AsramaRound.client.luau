@@ -48,9 +48,10 @@ RunService:BindToRenderStep("AsramaRoundView",Enum.RenderPriority.Camera.Value+3
  local playing=active(player)==true
  local phase=round:GetAttribute("Phase")
  local inactive=not playing
- player:SetAttribute("AsramaPlaying",playing)
- context.Enabled=inactive
  local own=member(player)
+ local hiding=own and own:GetAttribute("LockerId")~=nil
+ player:SetAttribute("AsramaPlaying",playing and not hiding)
+ context.Enabled=inactive
  local status=own and own:GetAttribute("Status") or "Spectating"
  local results=phase=="Results"
  panel.Visible=results or (inactive and status~="Escaped" and status~="Eliminated" and status~="Spectating" and status~="Disconnected")
@@ -62,7 +63,7 @@ RunService:BindToRenderStep("AsramaRoundView",Enum.RenderPriority.Camera.Value+3
   camera.CameraType=Enum.CameraType.Scriptable
   local target
   for _,p in Players:GetPlayers() do
-   if active(p) and p.Character and p.Character:FindFirstChild("Head") then target=p;break end
+   if active(p) and not member(p):GetAttribute("LockerId") and p.Character and p.Character:FindFirstChild("Head") then target=p;break end
   end
   if target then
    local head=target.Character.Head
@@ -80,7 +81,7 @@ RunService:BindToRenderStep("AsramaRoundView",Enum.RenderPriority.Camera.Value+3
  end
  for _,name in {"AsramaStamina","AsramaFlashlight","AsramaObjectives"} do
   local hud=player.PlayerGui:FindFirstChild(name)
-  if hud then hud.Enabled=playing end
+  if hud then hud.Enabled=playing and not hiding end
  end
  if panel.Visible then
   shownId=round:GetAttribute("RoundId")

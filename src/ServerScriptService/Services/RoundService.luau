@@ -6,6 +6,7 @@ local objectives=game:GetService("ReplicatedStorage"):WaitForChild("AsramaObject
 local Gate=require(script.Parent.GateService)
 local Eligibility=require(script.Parent.RoundEligibility)
 local CaptureConfig=require(script.Parent.CaptureConfig)
+local Locker=require(script.Parent.LockerService)
 local Round={}
 local connected=false
 
@@ -34,6 +35,7 @@ function Round.Transition(player,status,roundId)
  if roundId~=round:GetAttribute("RoundId") or round:GetAttribute("Phase")~="Playing" or not record or not pending(record) then return false end
  if status~="Recovering" and status~="Active" and status~="Eliminated" and status~="Escaped" then return false end
  Gate.Release(player)
+ Locker.Release(player,true)
  record:SetAttribute("Status",status)
  if status=="Escaped" or status=="Eliminated" then
   record:SetAttribute("RecoveryReason",nil);record:SetAttribute("RecoveryUntil",0)
@@ -119,6 +121,7 @@ function Round.Start(expectedId)
  round:SetAttribute("Phase","Resetting")
  round:SetAttribute("RoundId",expectedId+1)
  Gate.Release()
+ Locker.Reset()
  round.Members:ClearAllChildren()
  Gate.ResetAttempt()
  round:SetAttribute("EscapedCount",0)
@@ -155,6 +158,7 @@ end
 function Round.Init()
  if connected then return end
  connected=true
+ Locker.Init()
  round:SetAttribute("MaxCatches",CaptureConfig.MaxCatches)
  -- Only this startup owns initialization and full-attempt resets.
  require(script.Parent.GateKeyService).Init()
@@ -179,6 +183,7 @@ function Round.Init()
  Players.PlayerAdded:Connect(watch)
  Players.PlayerRemoving:Connect(function(player)
   Gate.Release(player)
+  Locker.Release(player,true)
   local record=Eligibility.record(player)
   if record and pending(record) then record:SetAttribute("Status","Disconnected") end
   finishIfEmpty()
