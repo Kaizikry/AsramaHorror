@@ -1,5 +1,9 @@
 # Greybox lesson progress
 
+## Bilik Warden to back gate — Studio version 76
+
+`studio/warden_to_gate_finishes.luau` finishes the gate-side jamb and threshold at Warden Pintu B, adds a shielded warm exit lamp and labels the doorway's room-facing sign PINTU BELAKANG / BACK GATE. It joins the existing north gate approach. Three positioned flashlight-on Play views showed the exit sign from the hook, the lit opening at the junction and the keypad after the final corner. The creator's walkthrough passed: with the flashlight on, they spotted the exit from the key hook and followed the turn to the back gate without doubling back.
+
 ## Bilik Warden key station — Studio version 75
 
 `studio/bilik_warden_finishes.luau` matches the Prep room finishes, gives the desk a wood top and metal legs, and places the existing lamp over a matte dark hook board. In a temporary Play sightline check, both entrance views showed the lamp and small gold key. At about ten studs with the player flashlight on, the ring, shaft and teeth were visible before the seven-stud pickup prompt appeared. In the creator's walkthrough, the lamp drew their attention to the hook and they spotted the gate key with the flashlight before the E prompt appeared.
