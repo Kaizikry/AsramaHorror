@@ -1,5 +1,9 @@
 # Greybox lesson progress
 
+## Bilik Warden key station — Studio version 75
+
+`studio/bilik_warden_finishes.luau` matches the Prep room finishes, gives the desk a wood top and metal legs, and places the existing lamp over a matte dark hook board. In a temporary Play sightline check, both entrance views showed the lamp and small gold key. At about ten studs with the player flashlight on, the ring, shaft and teeth were visible before the seven-stud pickup prompt appeared. In the creator's walkthrough, the lamp drew their attention to the hook and they spotted the gate key with the flashlight before the E prompt appeared.
+
 ## Bilik Prep to back gate lighting and materials
 
 The creator confirmed the Bilik Prep lamp made the board easy to spot from the doorway and all four digits were readable with the flashlight before pressing E. Studio version 74 extends the room palette from Pintu B along the north corridor into the recessed gate approach. `studio/prep_to_gate_finishes.luau` adds the lamp at the turn and adjusts the existing corridor and keypad lamps. The creator's walkthrough passed: they spotted the gate turn before walking past it and could easily see the keypad around the final corner.
