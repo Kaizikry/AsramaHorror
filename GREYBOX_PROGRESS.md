@@ -1,5 +1,9 @@
 # Greybox lesson progress
 
+## Bilik Prep to back gate lighting and materials
+
+The creator confirmed the Bilik Prep lamp made the board easy to spot from the doorway and all four digits were readable with the flashlight before pressing E. Studio version 74 extends the room palette from Pintu B along the north corridor into the recessed gate approach. `studio/prep_to_gate_finishes.luau` adds the lamp at the turn and adjusts the existing corridor and keypad lamps. The creator's walkthrough passed: they spotted the gate turn before walking past it and could easily see the keypad around the final corner.
+
 ## Bilik Prep first lighting and materials pass
 
 The creator accepted the complete local Studio gameplay loop at one through four players. The two-, three- and four-player records under `tests/` distinguish gameplay observations from independent server and client read-backs. The spectator body and nametag fix is included in `RoundService`.
