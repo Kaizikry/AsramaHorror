@@ -1,5 +1,52 @@
 # Greybox lesson progress
 
+## Bilik Prep first lighting and materials pass
+
+The creator accepted the complete local Studio gameplay loop at one through four players. The two-, three- and four-player records under `tests/` distinguish gameplay observations from independent server and client read-backs. The spectator body and nametag fix is included in `RoundService`.
+
+Studio version 73 contains the room-local Bilik Prep finishes and board light. The Edit script is `studio/bilik_prep_finishes.luau`. Play inspection confirmed a generated code and enabled board light and flashlight. Doorway discoverability and close-range readability still await a visual playcheck.
+
+## Spectator visibility accepted, full two-player reset pending
+
+- Learner confirmed the eliminated player's body and nametag now disappear correctly and requested the two-player no-escape failure and full reset test. No new gameplay or restart was observed on this turn.
+
+## Spectator body visibility fix — 18 December 2026
+
+- Learner screenshot/report: eliminated teammate remains visible in survivor's own window. Initially investigated camera: separate two-client developer probe kept survivor LockFirstPerson/Custom/own Humanoid at about 0.5 studs before teammate elimination and after own recovery. Found actual leftover body: CaptureService parks terminal avatar at Dorm 8, while RoundService anchored it without hiding parts/nametag. No camera override added.
+- Updated only runtime RoundService: terminal/late-spectator bodies and nametags concealed, late parts and terminal reloads covered, dedicated AsramaSpectators collision filter prevents hidden body blocking. Refreshes after movement initialization because CCL registers collision groups later. New Round gets fresh visible normal characters; locker release still precedes terminal cleanup. No EvaluateStateMachine changes remain after failed developer attempts.
+- Two-real-client spectator_body regression passed (concealment, filters/ray, unchanged survivor, late parts, terminal reload, mixed bookkeeping and reset visibility). Existing capture_coop passed first/second recovery, third-catch personal elimination, retained shared progress/usable gate. Both client read-backs confirmed eliminated body invisible/nametag None and survivor normal first-person camera, about 0.49 studs from own head. Output clean. Fixtures discarded by ending developer test; installed Edit source exactly matches local.
+- Tests and detailed evidence: tests/spectator_body.spec.luau and tests/SPECTATOR_BODY_TESTS.md. Learner retest and original integrated no-escape/full-reset acceptance remain pending. No publication or GitHub export.
+- Save returned Saved/TeamCreate/version69; left Edit after discarding all developer fixtures. Source files are not a full local place backup.
+
+## Mixed outcome reported passed; live inspection mismatch
+
+- Learner reported Player1 Eliminated, Player2 Escaped, Results one escape/team success, and asked to inspect the running Results before no-escape failure/reset. Preserve this as learner-reported evidence.
+- Read-only inspection of connected server and both clients instead found Playing/RoundId 2, both Active at 2 catches, blank discoveries/locked gate, Results hidden. No restart/state mutation performed. Asked whether another session was being viewed or a restart had occurred; independent mixed-Results verification and no-escape continuation await resolution. Do not infer a gameplay bug or overwrite the learner's report.
+
+## Two-player recovery and hiding accepted; mixed outcome pending
+
+- Learner confirmed steps 1–4 pass: locker exclusivity/release, both recoveries restoring controls/protection, retained shared progress. This accepts the supplied integrated recovery/hiding checkpoint as learner-reported evidence. Mixed elimination-plus-escape and no-escape failure/reset remain pending.
+- On continuation Studio is Edit only, ID d217eb3f-a5d6-44e2-8bca-64b2a24ec1df; earlier live two-catch state is unavailable. Continue with a fresh actual local two-client attempt and natural gameplay setup, without synthetic catches/roster/progress or re-requesting acceptance of completed checks.
+
+## Two-player checkpoint 1 accepted; recovery/hiding/mixed outcome requested
+
+- Learner confirmed: "The first two-player checkpoint passes. Shared key and code, keypad exclusivity, both escapes and positional audio work correctly." Accept this as learner-reported integrated evidence for the first checkpoint, including individual escape continuation. No timing data supplied. Recovery/hiding/mixed results and no-escape failure/reset remain pending.
+- User requested the next recovery, hiding and mixed-outcome check in the current session. Rediscovery found Asrama in Edit under new Studio ID aaa2c72c-b1d1-4ecd-b55e-34f40f125fa2; prior test clients were no longer listed. Continue with fresh actual clients and confirm admission before gameplay. No new group-size/network/device acceptance is inferred.
+- Native two-client relaunch is blocked at client Studio Login Failed dialog. Live test server read-back: Waiting/RoundId 0/zero Players. Authentication controls were not operated; user needs to resolve sign-in. Recovery/hiding/mixed gameplay has not started, and no production changes or fixes were made. Details in tests/TWO_PLAYER_COMPLETE_LOOP.md.
+- Sign-in blocker resolved by learner. Server initially had only one connected client at warm-up Results; added one actual local client with native AddPlayers(1). After both Connected/ready, clicked in-game NEW ROUND. Verified both Active/ready at RoundId 2 with zero catches, cleared objectives/free keypad and all four lockers empty/no witness ID. Handed over recovery/hiding/mixed gameplay checkpoint; acceptance pending. No fixtures or production changes.
+
+## Two-client integrated setup — new session, 18 December 2026
+
+- Launched two actual native local Studio clients with the accepted integrated game/audio, without fixtures or production changes. Both clients have 13/13 audio sources ready; listening/direction remains pending. Player2 arrived late and correctly spectated Round 1 while Player1 was Active. Warm-up naturally ended with Player1 eliminated at three catches.
+- Clicked native in-game NEW ROUND. Server read-back verified Playing/RoundId 2 with BOTH Player1 and Player2 Active in RoundId 2, zero catches and MovementReady true; shared key/journal/accepted gate state reset and keypad free. Setup/admission passed. Complete integrated gameplay rounds are pending learner checks; see tests/TWO_PLAYER_COMPLETE_LOOP.md for evidence, live IDs and manageable scenarios.
+- Current Edit DataModel reports PlaceVersion 63 while prior save receipt records version64; installed audio Config matches accepted local source. No reload/save/publication/GitHub export, AI changes, teleports or synthetic roster/objective grants. No extra group-size/network/device acceptance inferred.
+
+## Solo integrated acceptance — two-player continuation requested
+
+- Learner reported: "All three solo rounds pass. Recovery, hiding, escape and restarting work correctly." This accepts the requested uninterrupted three-round solo check after audio integration: natural escape, capture/recovery/hiding/failure, then another escape after in-game restart. No separate timing data or new developer execution was supplied; record this as learner-reported evidence.
+- User explicitly requested testing the complete loop with two players **in a new session**. Saved SESSION_HANDOFF_TWO_PLAYER_COMPLETE_LOOP.md with the current checkpoint, two-client setup/admission policy, manageable integrated scenarios and evidence limits. No two-player setup/test or engine edits were performed in the old session for this request.
+- Last verified GitHub main f01e4590a1fc7d933ce6f8ea2e05affab4ea013e contains the seventeen-file audio checkpoint. These new solo acceptance/handoff notes are local additions after that commit. Studio remains last saved version64, unpublished; inspect current mode after the creator's playtest. Actual integrated two-player audio/complete-loop acceptance, 3/4 active clients, deferred network reconnect/timeouts and physical-device/performance limits remain unverified.
+
 ## 18 December 2026 — audio learner acceptance and GitHub checkpoint
 
 - Learner confirmed: "The audio playtest passes." Audio is accepted for the current greybox on the creator's tested setup. Earlier developer evidence and unverified actual multiplayer audio, network, group-size, physical-device, avatar and sustained-performance cases remain as documented.

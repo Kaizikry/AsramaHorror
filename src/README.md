@@ -1,5 +1,7 @@
 # Installed gameplay source
 
+Spectator body cleanup: `Services.RoundService` now hides eliminated/escaped and late-spectator bodies and nametags, including late accessories and terminal character reloads. Its AsramaSpectators collision group keeps hidden bodies from blocking players or queries. New Round creates visible ordinary characters; no camera override is added. See `tests/SPECTATOR_BODY_TESTS.md` for developer regression evidence and remaining learner verification.
+
 Audio checkpoint (18 December, Studio version 64, unpublished): `ReplicatedStorage/AsramaAudio/Config.luau` and `StarterPlayerScripts/AsramaAudio.client.luau` add positional Wan cues, locker sounds and quiet finite ambience. Run `studio/setup_audio.luau` before installing these two scripts. All four custom clips are uploaded, Approved and ready in Play; all eight distinct assets passed readiness checks. The learner confirmed the audio playtest passes. See `tests/AUDIO_TESTS.md`, `assets/audio/manifest.json` and `SESSION_HANDOFF_AUDIO_COMPLETE.md` for sources, checks and remaining device/multiplayer limits.
 
 These files are copies of the scripts installed in the Studio test place. This directory is not a complete place backup and is not an automatic sync setup.

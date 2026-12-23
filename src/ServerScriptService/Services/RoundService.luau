@@ -9,10 +9,27 @@ local CaptureConfig=require(script.Parent.CaptureConfig)
 local Locker=require(script.Parent.LockerService)
 local Round={}
 local connected=false
+local spectatorGroup="AsramaSpectators"
 
 local function pending(record)
  local status=record:GetAttribute("Status")
  return status=="Active" or status=="Recovering"
+end
+local function hideSpectatorPart(part)
+ if part:IsA("BasePart") then
+  part.Transparency=1;part.CanCollide=false;part.CanTouch=false;part.CanQuery=false
+  part.CollisionGroup=spectatorGroup
+ elseif part:IsA("Decal") or part:IsA("Texture") then part.Transparency=1
+ elseif part:IsA("Humanoid") then
+  part.DisplayDistanceType=Enum.HumanoidDisplayDistanceType.None
+ end
+end
+local function hideSpectatorBody(character)
+ if not character then return end
+ -- Terminal characters stay for lifecycle/camera references until the next fresh spawn.
+ character:SetAttribute("AsramaSpectatorBody",true)
+ for _,group in workspace:GetRegisteredCollisionGroups() do workspace:CollisionGroupSetCollidable(spectatorGroup,group.name,false) end
+ for _,part in character:GetDescendants() do hideSpectatorPart(part) end
 end
 local function finishIfEmpty()
  if round:GetAttribute("Phase")~="Playing" then return end
@@ -39,6 +56,7 @@ function Round.Transition(player,status,roundId)
  record:SetAttribute("Status",status)
  if status=="Escaped" or status=="Eliminated" then
   record:SetAttribute("RecoveryReason",nil);record:SetAttribute("RecoveryUntil",0)
+  hideSpectatorBody(player.Character)
  end
  record:SetAttribute("PreviousPosition",nil)
  local root=player.Character and player.Character:FindFirstChild("HumanoidRootPart")
@@ -82,12 +100,18 @@ local function recordFor(player,status)
 end
 
 local function prepareCharacter(player,character)
+ character:GetAttributeChangedSignal("MovementReady"):Connect(function()
+  if character:GetAttribute("AsramaSpectatorBody") then hideSpectatorBody(character) end
+ end)
+ character.DescendantAdded:Connect(function(part)
+  if character:GetAttribute("AsramaSpectatorBody") then hideSpectatorPart(part) end
+ end)
  local id=round:GetAttribute("RoundId")
  local record=Eligibility.record(player)
  local root=character:WaitForChild("HumanoidRootPart",20)
  local human=character:WaitForChild("Humanoid",20)
  if not root or not human or player.Character~=character or player.Parent~=Players or id~=round:GetAttribute("RoundId") then return end
- if not record or not pending(record) then root.Anchored=true;return end
+ if not record or not pending(record) then root.Anchored=true;hideSpectatorBody(character);return end
  if record:GetAttribute("RecoveryReason")=="Capture" then
   root.Anchored=true
   while workspace:GetServerTimeNow()<(record:GetAttribute("RecoveryUntil") or 0) do
@@ -158,6 +182,9 @@ end
 function Round.Init()
  if connected then return end
  connected=true
+ -- Humanoid can restore torso CanCollide; this keeps spectator bodies nonblocking.
+ if not workspace:IsCollisionGroupRegistered(spectatorGroup) then workspace:RegisterCollisionGroup(spectatorGroup) end
+ for _,group in workspace:GetRegisteredCollisionGroups() do workspace:CollisionGroupSetCollidable(spectatorGroup,group.name,false) end
  Locker.Init()
  round:SetAttribute("MaxCatches",CaptureConfig.MaxCatches)
  -- Only this startup owns initialization and full-attempt resets.
