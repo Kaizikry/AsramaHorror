@@ -41,11 +41,13 @@ RunService:BindToRenderStep("AsramaLockerView",Enum.RenderPriority.Camera.Value+
  local record=round.Members:FindFirstChild(tostring(player.UserId))
  local name=record and record:GetAttribute("LockerId")
  local hidden=round:GetAttribute("Phase")=="Playing" and record and record:GetAttribute("Status")=="Active" and name~=nil
- gui.Enabled=hidden and true or false;shade.Enabled=gui.Enabled;context.Enabled=gui.Enabled and not GuiService.MenuIsOpen and not UIS:GetFocusedTextBox()
+ gui.Enabled=hidden and true or false;context.Enabled=gui.Enabled and not GuiService.MenuIsOpen and not UIS:GetFocusedTextBox()
  local camera=workspace.CurrentCamera
+ if not hidden then shade.Enabled=false end
  if hidden and camera then
   local locker=workspace:FindFirstChild("GB_LockerPlaceholders")
   locker=locker and locker:FindFirstChild(name)
+  shade.Enabled=not (locker and locker:GetAttribute("PhysicalSlats"))
   if locker then camera.CameraType=Enum.CameraType.Scriptable;camera.CFrame=locker:GetAttribute("ViewCFrame");camera.Focus=camera.CFrame*CFrame.new(0,0,-8) end
   UIS.MouseBehavior=Enum.MouseBehavior.Default
   local known=locker and locker:GetAttribute("WitnessedUserId")==player.UserId and locker:GetAttribute("WitnessedEntry")==locker:GetAttribute("EntrySerial")
