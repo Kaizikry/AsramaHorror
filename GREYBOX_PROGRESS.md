@@ -1,5 +1,9 @@
 # Greybox lesson progress
 
+## Wan character art — Studio version 82
+
+`studio/wan_silhouette_and_torch.luau` gives Wan a peaked warden cap, olive uniform, asymmetric arm pose and a forward-facing patrol torch lens. A positioned Play comparison from the Dorm 8 junction at 27 studs with the player flashlight on showed the projecting torch in profile and bright round lens facing the player. Temporary capture protection allowed the facing view after a natural catch; the test was discarded. Edit read-back confirmed twenty noncolliding decorative parts, the existing eye offset and the 45-stud/55-degree patrol spotlight. The creator’s walkthrough passed. From the Dorm 8 junction with the flashlight on, they recognized Wan by his cap and shoulders, then saw the torch lens as he turned toward them.
+
 ## Locker audio readability — creator walkthrough
 
 From inside the locker, the creator heard Wan’s footsteps getting farther away. They used that cue to decide when to step out and continued toward their objective. The locker audio cue passed this walkthrough.
