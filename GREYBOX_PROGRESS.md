@@ -1,5 +1,13 @@
 # Greybox lesson progress
 
+## Locker audio readability — creator walkthrough
+
+From inside the locker, the creator heard Wan’s footsteps getting farther away. They used that cue to decide when to step out and continued toward their objective. The locker audio cue passed this walkthrough.
+
+## Wan encounter readability — creator walkthrough
+
+At spawn, the creator saw Wan approaching from the corridor near Bilik Prep. They recognized the immediate switch to pursuit when he spotted them, could tell he was searching after they broke line of sight, and knew when to leave cover and resume the objective. Encounter readability passed in this walkthrough. The creator did not identify which audio cues contributed. No tuning changes were made.
+
 ## Uninterrupted solo flashlight walkthrough — version 77
 
 The creator reported collecting the Warden key, recording the Prep code and escaping through the back gate from Dorm 8 without doubling back. At inspection, the connected server and client both showed Round 1 Results, the solo player eliminated at 3/3, zero escapes and team failure. The key was absent, the journal was blank, neither gate requirement was accepted, and the gate was locked. The route passes by creator observation; this Results state does not corroborate the reported escape. The inspection was read-only.
