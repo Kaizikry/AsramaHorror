@@ -1,5 +1,9 @@
 # Greybox lesson progress
 
+## Uninterrupted solo flashlight walkthrough — version 77
+
+The creator reported collecting the Warden key, recording the Prep code and escaping through the back gate from Dorm 8 without doubling back. At inspection, the connected server and client both showed Round 1 Results, the solo player eliminated at 3/3, zero escapes and team failure. The key was absent, the journal was blank, neither gate requirement was accepted, and the gate was locked. The route passes by creator observation; this Results state does not corroborate the reported escape. The inspection was read-only.
+
 ## Dorm 8 and first corridor junction — Studio version 77
 
 `studio/dorm8_junction_finishes.luau` extends the plaster, enamel and concrete palette through the connector. The existing warm lamp marks the exit. Spawn and first natural Wan recovery both faced the rear wall with the flashlight on, so the room plaque was lowered and now reads DORM 8 / EXIT BEHIND YOU. The final recovery view showed the plaque with 1/3 warnings and protection active. Positioned views showed the exit lamp and the junction sign with Warden/key left and Prep/code right. All eleven decorative parts are anchored and excluded from collision, touch and queries. The creator’s walkthrough passed. With the flashlight on, they found the Dorm 8 exit and chose the intended route both at spawn and after Wan caught them.
