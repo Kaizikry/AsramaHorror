@@ -1,5 +1,11 @@
 # Greybox lesson progress
 
+## Wan patrol and pursuit stride — Studio version 83
+
+`studio/setup_wan_stride.luau` records root-relative resting poses on Wan's 30 visible parts. `src/StarterPlayerScripts/AsramaWanStride.client.luau` animates those poses from replicated horizontal travel using the audio configuration's four-stud step spacing. The measured patrol gives way to a longer, quicker chasing stride, a forward lean and a stronger free-arm swing. The torch arm has limited pitch and carries the hand, bezel, lens and original light together.
+
+In a final flashlight-on Play check with the camera at the Dorm 8 junction, sampled patrol leg swing reached 24 degrees and chase swing reached 39 degrees. Torso lean reached 2 and 12 degrees respectively; torch pitch stayed below 3 degrees in both samples. The observed state changes came from the existing Wan AI. The creator’s walkthrough passed. From the Dorm 8 junction with the flashlight on, they recognized the start of the chase from Wan’s stride before checking the warning and could still follow his torch.
+
 ## Wan character art — Studio version 82
 
 `studio/wan_silhouette_and_torch.luau` gives Wan a peaked warden cap, olive uniform, asymmetric arm pose and a forward-facing patrol torch lens. A positioned Play comparison from the Dorm 8 junction at 27 studs with the player flashlight on showed the projecting torch in profile and bright round lens facing the player. Temporary capture protection allowed the facing view after a natural catch; the test was discarded. Edit read-back confirmed twenty noncolliding decorative parts, the existing eye offset and the 45-stud/55-degree patrol spotlight. The creator’s walkthrough passed. From the Dorm 8 junction with the flashlight on, they recognized Wan by his cap and shoulders, then saw the torch lens as he turned toward them.
