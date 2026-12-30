@@ -242,7 +242,9 @@ local function move(dt)
   if state:GetAttribute("Avoiding") then invalidate() else state:SetAttribute("WaypointIndex",index+1) end
   return
  end
- local speed=current=="Chase" and Config.ChaseSpeed or Config.PatrolSpeed
+ local speed=Config.PatrolSpeed
+ if current=="Chase" then speed=Config.ChaseSpeed
+ elseif current=="Search" then speed=Config.SearchSpeed end
  local step=delta.Unit*math.min(delta.Magnitude,speed*math.min(dt,.1))
  local params=RaycastParams.new();params.FilterType=Enum.RaycastFilterType.Exclude
  local excluded={wan};for _,p in Players:GetPlayers() do if p.Character then table.insert(excluded,p.Character) end end

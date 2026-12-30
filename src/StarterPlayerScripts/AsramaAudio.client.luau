@@ -138,7 +138,7 @@ RunService.Heartbeat:Connect(function(dt)
  local position=root.Position
  if lastPosition then
   local delta=Vector3.new(position.X-lastPosition.X,0,position.Z-lastPosition.Z).Magnitude
-  local moving=mode=="Patrol" or mode=="Chase" or mode=="Investigate" or mode=="CheckLocker"
+  local moving=mode=="Patrol" or mode=="Chase" or mode=="Investigate" or mode=="Search" or mode=="CheckLocker"
   if moving and delta<Config.TeleportDistance then
    distance+=delta
    if distance>=Config.StepDistance then distance%=Config.StepDistance;play(wanSources.Footstep) end

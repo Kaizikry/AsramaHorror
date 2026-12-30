@@ -1,5 +1,9 @@
 # Greybox lesson progress
 
+## Wan search movement — Studio version 84
+
+On losing sight, Wan drops from the 20-stud/s chase to the existing 10-stud/s investigation toward his last sighting. During Search his speed is now 5 studs/s. Shorter steps, shoulder rotation and a side-to-side head scan with a trailing torch distinguish the local search from pursuit. Search footsteps use the existing distance-based cadence. In a temporary Play fixture, moving the player behind a solid wall triggered Chase, Investigate and Search through Wan's AI. Search travel averaged 4.33 studs/s over three seconds, including turns. A positioned flashlight-on client view sampled 169 search frames: head yaw spanned roughly −32 to +32 degrees relative to the root, with torch yaw reaching 22 degrees. The fixture was discarded. The creator’s walkthrough passed. With the flashlight on, they saw Wan slow to a walk after losing sight of them, then turn his head and sweep his torch as he searched.
+
 ## Wan patrol and pursuit stride — Studio version 83
 
 `studio/setup_wan_stride.luau` records root-relative resting poses on Wan's 30 visible parts. `src/StarterPlayerScripts/AsramaWanStride.client.luau` animates those poses from replicated horizontal travel using the audio configuration's four-stud step spacing. The measured patrol gives way to a longer, quicker chasing stride, a forward lean and a stronger free-arm swing. The torch arm has limited pitch and carries the hand, bezel, lens and original light together.
